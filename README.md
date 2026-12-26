@@ -12,7 +12,7 @@ The site is framework-free and deploys as plain HTML, CSS, JavaScript modules, s
 - SEO metadata on indexable pages: unique titles, descriptions, canonical URLs, reciprocal `hreflang`, Open Graph, Twitter cards, and JSON-LD.
 - `sitemap.xml` with canonical URLs and language alternates.
 - `robots.txt` pointing crawlers to the sitemap.
-- A blue `PB` favicon system: `favicon.svg`, `favicon.ico`, and `apple-touch-icon.png`.
+- A terracotta `P` favicon system: `favicon.svg`, `favicon.ico`, and `apple-touch-icon.png`.
 - `api/contact.js` for contact form submissions through Resend.
 
 ## Main Public Routes
@@ -120,7 +120,7 @@ Personal-Website/
 |-- assets/
 |   |-- scripts/
 |   |   |-- main.js
-|   |   |-- project-page.js
+|   |   |-- showcase.js
 |   |   |-- pricing-calculator.js
 |   |   |-- data/
 |   |   |   |-- en.js
@@ -135,10 +135,10 @@ Personal-Website/
 |   |       `-- theme.js
 |   `-- styles/
 |       |-- base.css
-|       |-- portfolio.css
-|       |-- editorial-site.css
+|       |-- work.css
+|       |-- pages.css
 |       |-- home.css
-|       `-- project-detail.css
+|       `-- quote.css
 |-- blog/
 |   |-- weboldal-keszites-arak.html
 |   |-- wordpress-vagy-egyedi-weboldal.html
@@ -161,7 +161,7 @@ Personal-Website/
 ## Frontend Entry Points
 
 - `assets/scripts/main.js` boots shared page behavior.
-- `assets/scripts/project-page.js` boots project detail behavior.
+- `assets/scripts/showcase.js` enhances the home page links with a manual animated switcher, keyboard navigation and horizontal touch gestures.
 - `assets/scripts/shared/theme.js` manages theme state.
 - `assets/scripts/shared/i18n.js` manages language state for shared translated UI.
 - `assets/scripts/shared/nav.js` controls the mobile navigation menu.
@@ -220,19 +220,15 @@ Important:
 
 ## Favicon System
 
-The favicon system uses the current blue accent color:
+The terracotta P mark is served as SVG and ICO, with a matching Apple touch icon.
 
-- `favicon.svg`: blue `PB` monogram SVG.
-- `favicon.ico`: 16x16, 32x32, and 48x48 ICO entries.
-- `apple-touch-icon.png`: 180x180 PNG.
+## Updating the layout
 
-All HTML pages should reference these with root-absolute cache-busted URLs:
-
-```html
-<link rel="icon" href="/favicon.ico?v=2" sizes="any" />
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
-```
+Each document keeps a complete pre-rendered main region and its original language pair.
+Run `python scripts/sync_navigation.py` after editing the shared header, footer or style links in that script.
+The home page defaults to Studoid, with MEDIABOX and Szerkesztőség.app as the other two featured projects.
+Each selection has a 768px and a 1536px WebP illustration. The two Studoid UI examples on its case page use the original product screenshots.
+Fonts are served locally with their OFL licenses under `assets/fonts/`.
 
 ## Project-Specific Configuration
 

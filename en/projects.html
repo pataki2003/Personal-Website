@@ -3,13 +3,6 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <script>
-      try {
-        const t = localStorage.getItem("theme");
-        document.documentElement.dataset.theme =
-          t === "dark" ? "dark" : "light";
-      } catch {}
-    </script>
     <title>Projects and references | Pataki Attila Bence</title>
     <meta
       name="description"
@@ -62,18 +55,6 @@
       name="twitter:image"
       content="https://www.pataki-dev.hu/Images/og-portfolio.jpg"
     />
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/assets/styles/base.css" />
-    <link rel="stylesheet" href="/assets/styles/portfolio.css" />
-    <link rel="stylesheet" href="/assets/styles/editorial-site.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -88,205 +69,103 @@
         }
       }
     </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+    <link rel="alternate icon" href="/favicon.ico?v=4">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+    <meta name="theme-color" content="#faf9f5">
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/styles/base.css">
+    <link rel="stylesheet" href="/assets/styles/work.css">
   </head>
-  <body class="portfolio-page">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="topbar site-header">
-  <div class="container topbar-inner">
-    <a href="/en/" class="portfolio-logo">Pataki Attila Bence</a>
-    <nav class="nav" id="siteNav" aria-label="Primary navigation">
-      <div class="nav-links">
-              <a href="/en/#about" data-i18n="nav.about">About</a>
-              <a href="/en/#services" data-i18n="nav.services">Services</a>
-              <a href="/en/pricing" data-i18n="nav.pricing">Pricing</a>
-              <a href="/en/projects" data-i18n="nav.projects">Projects</a>
-              <a href="/en/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/en/contact" data-i18n="nav.contact">Contact</a>
-      </div>
-    </nav>
-    <div class="header-actions">
-      <div class="language-switcher" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang-btn="hu" data-lang-url="/projektek" aria-pressed="false">HU</button>
-            <button type="button" class="lang-btn is-active" data-lang-btn="en" data-lang-url="/en/projects" aria-pressed="true">EN</button>
-      </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch theme">
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">☼</span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">◐</span>
-      </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNavOverlay">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-    <div class="mobile-nav-overlay site-mobile-nav" id="mobileNavOverlay" aria-hidden="true" inert>
-  <div class="mobile-nav-shell">
-    <div class="mobile-nav-header">
-      <a href="/en/" class="portfolio-logo">Pataki Attila Bence</a>
-      <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu"><span></span><span></span></button>
-    </div>
-    <nav class="mobile-nav-links" aria-label="Mobile navigation">
-              <a href="/en/#about" data-i18n="nav.about">About</a>
-              <a href="/en/#services" data-i18n="nav.services">Services</a>
-              <a href="/en/pricing" data-i18n="nav.pricing">Pricing</a>
-              <a href="/en/projects" data-i18n="nav.projects">Projects</a>
-              <a href="/en/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/en/contact" data-i18n="nav.contact">Contact</a>
-    </nav>
-    <div class="mobile-nav-footer">
-      <div class="language-switcher" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang-btn="hu" data-lang-url="/projektek" aria-pressed="false">HU</button>
-            <button type="button" class="lang-btn is-active" data-lang-btn="en" data-lang-url="/en/projects" aria-pressed="true">EN</button>
-      </div>
-    </div>
-  </div>
-</div>
-    <main id="main">
-      <section class="portfolio-section index-hero">
-        <div class="container">
-          <span class="section-index">PORTFOLIO / 2026</span>
-          <h1>Projects<span class="hero-dot">.</span></h1>
-          <p>
-            Six references, each with its own project page. Earlier projects
-            remain available at their direct URLs.
-          </p>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <nav id="siteNav" aria-label="Main navigation"><a href="/en/projects" aria-current="page">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a></nav>
+        <div class="tools">
+          <div class="languages" role="group" aria-label="Language"><a hreflang="hu" lang="hu" data-lang-url="/projektek" href="/projektek">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/projects" href="/en/projects" aria-current="true">EN</a></div>
+          <button type="button" class="theme-switch" id="themeToggle" aria-label="Switch theme"></button>
+          <a class="button" href="/en/contact">Contact</a>
+          <button type="button" class="menu-icon" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavOverlay"><span></span><span></span></button>
         </div>
-      </section>
-      <section class="portfolio-section catalog-section">
-        <div class="container">
-          <article class="catalog-row">
-            <span class="kicker">01 / Projects</span>
-            <div>
-              <h2>Studoid</h2>
-              <p>
-                My closed-beta study product for university students, built
-                around their own courses and materials.
-              </p>
-            </div>
-            <a class="text-link" href="/en/projects/studoid">View project ↗</a>
-          </article>
-          <article class="catalog-row">
-            <span class="kicker">02 / Projects</span>
-            <div>
-              <h2>MEDIABOX</h2>
-              <p>
-                A pizza-box advertising website for advertisers and pizzerias,
-                plus an internal sales CRM.
-              </p>
-            </div>
-            <a class="text-link" href="/en/projects/mediabox">View project ↗</a>
-          </article>
-          <article class="catalog-row">
-            <span class="kicker">03 / Projects</span>
-            <div>
-              <h2>Golden Hour</h2>
-              <p>
-                A wedding inspiration magazine published through the shared
-                editorial system.
-              </p>
-            </div>
-            <a class="text-link" href="/en/projects/golden-hour"
-              >View project ↗</a
-            >
-          </article>
-          <article class="catalog-row">
-            <span class="kicker">04 / Projects</span>
-            <div>
-              <h2>Gastro House</h2>
-              <p>
-                A food magazine with printable recipes and a shared editorial
-                workflow.
-              </p>
-            </div>
-            <a class="text-link" href="/en/projects/gastro-house"
-              >View project ↗</a
-            >
-          </article>
-          <article class="catalog-row">
-            <span class="kicker">05 / Projects</span>
-            <div>
-              <h2>Pályaszög</h2>
-              <p>
-                My own football opinion magazine, where I also publish as an
-                author.
-              </p>
-            </div>
-            <a class="text-link" href="/en/projects/palyaszog"
-              >View project ↗</a
-            >
-          </article>
-          <article class="catalog-row">
-            <span class="kicker">06 / Projects</span>
-            <div>
-              <h2>Szerkesztőség.app</h2>
-              <p>
-                The shared internal CMS for Golden Hour, Gastro House, and
-                Pályaszög: draft, preview, publish.
-              </p>
-            </div>
-            <a class="text-link" href="/en/projects/szerkesztoseg-app"
-              >View project ↗</a
-            >
-          </article>
-        </div>
-      </section>
-      <section class="portfolio-section editorial-section contact-section">
-        <div class="container section-layout">
-          <div><h2>Contact</h2></div>
-          <div>
-            <p class="section-intro">
-              Have a website, system, or automation idea? Send a short brief or
-              book a free first conversation.
-            </p>
-            <a class="text-link" href="/en/contact">Get in touch ↗</a>
-          </div>
-        </div>
+      </div>
+    </header>
+    <dialog id="mobileNavOverlay" aria-label="Mobile navigation">
+      <div class="wrap mobile-top"><a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <button type="button" id="mobileNavClose" class="menu-icon" aria-label="Close menu" autofocus><span></span><span></span></button>
+      </div>
+      <nav class="wrap mobile-links" aria-label="Mobile navigation"><a href="/en/projects" aria-current="page">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a> <a href="/en/contact">Contact</a></nav>
+      <div class="wrap mobile-end"><div class="languages" role="group" aria-label="Language"><a hreflang="hu" lang="hu" data-lang-url="/projektek" href="/projektek">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/projects" href="/en/projects" aria-current="true">EN</a></div></div>
+    </dialog>
+    <main class="work wrap" id="main">
+      <div class="work-heading work-heading--collection">
+        <h1>Selected <em>work.</em></h1>
+        <p>My own products, websites for clients, and the tools their teams use behind the scenes.</p>
+      </div>
+      <div class="work-grid">
+        <article class="work-card">
+          <a href="/en/projects/studoid">
+            <div class="work-picture"><img src="/Images/studoid.webp" srcset="/Images/studoid-sm.webp 768w, /Images/studoid.webp 1536w" sizes="(max-width: 650px) 90vw, (max-width: 980px) 45vw, (max-width: 1440px) 29vw, 416px" alt="" width="1536" height="1024" decoding="async"></div>
+            <h2><span aria-hidden="true">01</span>Studoid</h2>
+            <p>My study platform for university students. It turns lecture slides into material for exam practice.</p>
+          </a>
+        </article>
+        <article class="work-card">
+          <a href="/en/projects/mediabox">
+            <div class="work-picture"><img src="/Images/mediabox.webp" srcset="/Images/mediabox-sm.webp 768w, /Images/mediabox.webp 1536w" sizes="(max-width: 650px) 90vw, (max-width: 980px) 45vw, (max-width: 1440px) 29vw, 416px" alt="" width="1536" height="1024" decoding="async"></div>
+            <h2><span aria-hidden="true">02</span>MEDIABOX</h2>
+            <p>A website for advertisers and pizzerias, plus a CRM for the sales team managing pizza box campaigns.</p>
+          </a>
+        </article>
+        <article class="work-card">
+          <a href="/en/projects/szerkesztoseg-app">
+            <div class="work-picture"><img src="/Images/szerkesztoseg.webp" srcset="/Images/szerkesztoseg-sm.webp 768w, /Images/szerkesztoseg.webp 1536w" sizes="(max-width: 650px) 90vw, (max-width: 980px) 45vw, (max-width: 1440px) 29vw, 416px" alt="" width="1536" height="1024" decoding="async"></div>
+            <h2><span aria-hidden="true">03</span>Szerkesztőség.app</h2>
+            <p>Three magazines share one publishing platform. Each editorial team can work independently.</p>
+          </a>
+        </article>
+        <article class="work-card">
+          <a href="/en/projects/golden-hour">
+            <div class="work-picture"><img src="/Images/golden-hour.webp" alt="" width="1200" height="630" decoding="async" loading="lazy"></div>
+            <h2><span aria-hidden="true">04</span>Golden Hour</h2>
+            <p>An English-language wedding magazine for an international readership.</p>
+          </a>
+        </article>
+        <article class="work-card">
+          <a href="/en/projects/gastro-house">
+            <div class="work-picture"><img src="/Images/gastro-house.webp" alt="" width="1200" height="630" decoding="async" loading="lazy"></div>
+            <h2><span aria-hidden="true">05</span>Gastro House</h2>
+            <p>A food magazine with step-by-step recipes you can print.</p>
+          </a>
+        </article>
+        <article class="work-card">
+          <a href="/en/projects/palyaszog">
+            <div class="work-picture"><img src="/Images/palyaszog.webp" alt="" width="1200" height="630" decoding="async" loading="lazy"></div>
+            <h2><span aria-hidden="true">06</span>Pályaszög</h2>
+            <p>Football analysis and opinion. I also write for this magazine.</p>
+          </a>
+        </article>
+      </div>
+      <section class="work-book">
+        <h2>What can we build together?</h2>
+        <a class="button" href="/en/contact">Tell me about your project</a>
       </section>
     </main>
-    <footer class="footer editorial-footer">
-      <div class="container footer-inner footer-grid">
-        <div class="footer-brand">
-          <p>© 2026 Pataki Attila Bence</p>
-          <p class="footer-note">Personal portfolio and services website.</p>
-        </div>
-        <nav class="footer-column" aria-label="SITE">
-          <h2 class="footer-heading">SITE</h2>
-          <div class="footer-links">
-            <a href="/en/">Home</a><a href="/en/pricing">Pricing</a><a href="/en/projects">Projects</a
-            ><a href="/en/blog">Blog</a><a href="/en/contact">Contact</a>
-          </div>
-        </nav>
-        <nav class="footer-column" aria-label="SOCIAL">
-          <h2 class="footer-heading">SOCIAL</h2>
-          <div class="footer-links">
-            <a
-              href="https://www.facebook.com/benceattila.pataki"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Facebook</a
-            ><a
-              href="https://github.com/pataki2003"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub</a
-            ><a
-              href="https://www.instagram.com/pataky.jpg"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Instagram</a
-            >
-          </div>
-        </nav>
-        <nav class="footer-column" aria-label="LEGAL">
-          <h2 class="footer-heading">LEGAL</h2>
-          <div class="footer-links">
-            <a href="/adatkezelesi-tajekoztato">Privacy notice</a
-            ><a href="/szolgaltatasi-feltetelek">Service terms</a
-            ><a href="/cookie-tajekoztato">Cookie notice</a
-            ><a href="/impresszum">Imprint</a>
-          </div>
-        </nav>
+    <footer class="end">
+      <div class="wrap end-grid">
+        <div class="end-brand"><a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a><p>Websites and custom software</p></div>
+        <nav aria-label="Pages"><h2 class="eyebrow">Pages</h2><a href="/en/">Home</a> <a href="/en/projects" aria-current="page">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a> <a href="/en/contact">Contact</a></nav>
+        <nav aria-label="Social"><h2 class="eyebrow">Social</h2><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a></nav>
+        <nav aria-label="Legal"><h2 class="eyebrow">Legal</h2><a href="/adatkezelesi-tajekoztato">Privacy notice</a> <a href="/szolgaltatasi-feltetelek">Terms of service</a> <a href="/cookie-tajekoztato">Cookie notice</a> <a href="/impresszum">Legal notice</a></nav>
       </div>
+      <div class="wrap end-note"><span>© 2026 Pataki Attila Bence</span><a href="#top">Back to top ↑</a></div>
     </footer>
     <script type="module" src="/assets/scripts/main.js"></script>
   </body>

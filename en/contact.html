@@ -1,27 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      (() => {
-        const root = document.documentElement;
-        try {
-          const savedTheme = localStorage.getItem("theme");
-          const theme =
-            savedTheme === "light" || savedTheme === "dark"
-              ? savedTheme
-              : window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          root.setAttribute("data-theme", theme);
-          root.style.colorScheme = theme;
-        } catch {
-          root.setAttribute("data-theme", "dark");
-          root.style.colorScheme = "dark";
-        }
-      })();
-    </script>
     <title>Contact and project inquiries | Pataki Attila Bence</title>
     <meta name="description" content="Request a proposal for a website, online magazine, automation, or internal CRM. The first conversation is free." />
     <meta name="author" content="Pataki Attila Bence" />
@@ -30,7 +11,6 @@
     <link rel="alternate" hreflang="en" href="https://www.pataki-dev.hu/en/contact" />
     <link rel="alternate" hreflang="x-default" href="https://www.pataki-dev.hu/kapcsolat" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#08111f" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Pataki Dev" />
     <meta property="og:title" content="Contact and project inquiries | Pataki Attila Bence" />
@@ -48,14 +28,6 @@
     <meta name="twitter:description" content="Request a proposal for a website, online magazine, automation, or internal CRM. The first conversation is free." />
     <meta name="twitter:image" content="https://www.pataki-dev.hu/Images/og-portfolio.jpg" />
     <meta name="twitter:image:alt" content="Contact and project inquiries | Pataki Attila Bence" />
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../assets/styles/base.css" />
-    <link rel="stylesheet" href="../assets/styles/home.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -81,167 +53,120 @@
   }
 }
     </script>
-  <link rel="stylesheet" href="/assets/styles/editorial-site.css" /></head>
-  <body data-theme="dark">
-    <div class="site-shell">
-                        <header class="topbar site-header">
-  <div class="container topbar-inner">
-    <a href="/en/" class="portfolio-logo">Pataki Attila Bence</a>
-    <nav class="nav" id="siteNav" aria-label="Primary navigation">
-      <div class="nav-links">
-              <a href="/en/#about" data-i18n="nav.about">About</a>
-              <a href="/en/#services" data-i18n="nav.services">Services</a>
-              <a href="/en/pricing" data-i18n="nav.pricing">Pricing</a>
-              <a href="/en/projects" data-i18n="nav.projects">Projects</a>
-              <a href="/en/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/en/contact" data-i18n="nav.contact">Contact</a>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+    <link rel="alternate icon" href="/favicon.ico?v=4">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+    <meta name="theme-color" content="#faf9f5">
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/styles/base.css">
+    <link rel="stylesheet" href="/assets/styles/quote.css">
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <nav id="siteNav" aria-label="Main navigation"><a href="/en/projects">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a></nav>
+        <div class="tools">
+          <div class="languages" role="group" aria-label="Language"><a hreflang="hu" lang="hu" data-lang-url="/kapcsolat" href="/kapcsolat">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/contact" href="/en/contact" aria-current="true">EN</a></div>
+          <button type="button" class="theme-switch" id="themeToggle" aria-label="Switch theme"></button>
+          <a class="button" href="/en/contact">Contact</a>
+          <button type="button" class="menu-icon" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavOverlay"><span></span><span></span></button>
+        </div>
       </div>
-    </nav>
-    <div class="header-actions">
-      <div class="language-switcher" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang-btn="hu" data-lang-url="/kapcsolat" aria-pressed="false">HU</button>
-            <button type="button" class="lang-btn is-active" data-lang-btn="en" data-lang-url="/en/contact" aria-pressed="true">EN</button>
+    </header>
+    <dialog id="mobileNavOverlay" aria-label="Mobile navigation">
+      <div class="wrap mobile-top"><a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <button type="button" id="mobileNavClose" class="menu-icon" aria-label="Close menu" autofocus><span></span><span></span></button>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch theme">
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">☼</span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">◐</span>
-      </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNavOverlay">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-      <div class="mobile-nav-overlay site-mobile-nav" id="mobileNavOverlay" aria-hidden="true" inert>
-  <div class="mobile-nav-shell">
-    <div class="mobile-nav-header">
-      <a href="/en/" class="portfolio-logo">Pataki Attila Bence</a>
-      <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu"><span></span><span></span></button>
-    </div>
-    <nav class="mobile-nav-links" aria-label="Mobile navigation">
-              <a href="/en/#about" data-i18n="nav.about">About</a>
-              <a href="/en/#services" data-i18n="nav.services">Services</a>
-              <a href="/en/pricing" data-i18n="nav.pricing">Pricing</a>
-              <a href="/en/projects" data-i18n="nav.projects">Projects</a>
-              <a href="/en/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/en/contact" data-i18n="nav.contact">Contact</a>
-    </nav>
-    <div class="mobile-nav-footer">
-      <div class="language-switcher" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang-btn="hu" data-lang-url="/kapcsolat" aria-pressed="false">HU</button>
-            <button type="button" class="lang-btn is-active" data-lang-btn="en" data-lang-url="/en/contact" aria-pressed="true">EN</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-      <main>
-        <section class="contact-page">
-          <div class="container">
-            <div class="contact-grid">
-              <div class="contact-info-card">
-                <p class="eyebrow" data-i18n="contactPage.eyebrow">Work with me</p>
-                <h1 data-i18n="contactPage.title">Let’s talk about your project.</h1>
-                <p class="contact-lead" data-i18n="contactPage.lead">Website, magazine, automation, or internal system? Tell me what you need and we can work out the next step.</p>
-                <div class="contact-info-list">
-                  <div class="contact-info-item">
-                    <span class="contact-info-label" data-i18n="contactPage.info.emailLabel">Email</span>
-                    <a href="mailto:patakiattila987@gmail.com">patakiattila987@gmail.com</a>
-                  </div>
-                  <div class="contact-info-item">
-                    <span class="contact-info-label" data-i18n="contactPage.info.locationLabel">Location</span>
-                    <p data-i18n="contactPage.info.locationValue">Hungary</p>
-                  </div>
-                  <div class="contact-info-item">
-                    <span class="contact-info-label" data-i18n="contactPage.info.responseLabel">Response time</span>
-                    <p data-i18n="contactPage.info.responseValue">Usually within 24-48 hours</p>
-                  </div>
-                  <div class="contact-info-item">
-                    <span class="contact-info-label" data-i18n="contactPage.info.githubLabel">GitHub</span>
-                    <a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">github.com/pataki2003</a>
-                  </div>
+      <nav class="wrap mobile-links" aria-label="Mobile navigation"><a href="/en/projects">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a> <a href="/en/contact" aria-current="page">Contact</a></nav>
+      <div class="wrap mobile-end"><div class="languages" role="group" aria-label="Language"><a hreflang="hu" lang="hu" data-lang-url="/kapcsolat" href="/kapcsolat">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/contact" href="/en/contact" aria-current="true">EN</a></div></div>
+    </dialog>
+    <main id="main" class="quote wrap">
+      <div class="quote-grid quote-direct">
+        <div class="quote-intro">
+          <p class="eyebrow">Contact</p>
+          <h1>Let’s talk about <em>your project.</em></h1>
+          <p>Tell me what you need. If you have a website, include the link. I usually reply within 24–48 hours.</p>
+        </div>
+        <div class="quote-compose">
+          <form id="contactForm" class="quote-form" method="post" action="/api/contact" novalidate>
+            <div class="quote-row">
+              <div>
+                <label for="name">Name</label>
+                <input id="name" name="name" autocomplete="name" placeholder="Your name" required />
+              </div>
+              <div>
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required />
+              </div>
+            </div>
+            <div>
+              <label for="message">How can I help?</label>
+              <textarea id="message" name="message" rows="4" placeholder="What should the website or system help you do?" required></textarea>
+            </div>
+            <details class="quote-details" open>
+              <summary>Company and project type <span data-current-project>Consultation</span></summary>
+              <div class="quote-row">
+                <div>
+                  <label for="company">Company (optional)</label>
+                  <input id="company" name="company" autocomplete="organization" placeholder="Your company" />
+                </div>
+                <div>
+                  <label for="projectType">Project type</label>
+                  <select id="projectType" name="projectType" required>
+                    <option value="Consultation" selected>Consultation</option>
+                    <option value="Website">Website</option>
+                    <option value="Web App">Web app</option>
+                    <option value="Automation">Automation</option>
+                    <option value="Other">Other</option>
+                  </select>
                 </div>
               </div>
-
-              <div class="contact-form-card">
-                <form id="contactForm" class="contact-form" novalidate>
-                  <div class="form-row">
-                    <label for="name" data-i18n="contactPage.form.nameLabel">Name</label>
-                    <input id="name" name="name" type="text" placeholder="Your name" data-i18n-placeholder="contactPage.form.namePlaceholder" required aria-invalid="false" />
-                  </div>
-                  <div class="form-row">
-                    <label for="email" data-i18n="contactPage.form.emailLabel">Email</label>
-                    <input id="email" name="email" type="email" placeholder="you@example.com" data-i18n-placeholder="contactPage.form.emailPlaceholder" required aria-invalid="false" />
-                  </div>
-                  <div class="form-row">
-                    <label for="company" data-i18n="contactPage.form.companyLabel">Company name (optional)</label>
-                    <input id="company" name="company" type="text" placeholder="Your company" data-i18n-placeholder="contactPage.form.companyPlaceholder" aria-invalid="false" />
-                  </div>
-                  <div class="form-row">
-                    <label for="projectType" data-i18n="contactPage.form.projectTypeLabel">Project type</label>
-                    <select id="projectType" name="projectType" required aria-invalid="false">
-                      <option value="" data-i18n="contactPage.form.projectTypePlaceholder">Select one</option>
-                      <option value="Website" data-i18n="contactPage.form.projectType.website">Website</option>
-                      <option value="Web App" data-i18n="contactPage.form.projectType.webApp">Web App</option>
-                      <option value="Automation" data-i18n="contactPage.form.projectType.automation">Automation</option>
-                      <option value="Consultation" data-i18n="contactPage.form.projectType.consultation">Consultation</option>
-                      <option value="Other" data-i18n="contactPage.form.projectType.other">Other</option>
-                    </select>
-                  </div>
-                  <div class="form-row">
-                    <label for="message" data-i18n="contactPage.form.messageLabel">Message</label>
-                    <p class="form-hint" id="messageHelp">What would you like to solve? If you already have a website or system, you can send its link too.</p>
-                    <textarea id="message" aria-describedby="messageHelp" name="message" rows="7" placeholder="Briefly describe the task..." data-i18n-placeholder="contactPage.form.messagePlaceholder" required aria-invalid="false"></textarea>
-                  </div>
-                  <div class="form-actions">
-                    <button type="submit" class="btn btn-primary" id="contactSubmitBtn" data-i18n="form.send">Send message</button>
-                  </div>
-                  <p id="formStatus" class="form-status" aria-live="polite"></p>
-                </form>
-              </div>
+            </details>
+            <div class="quote-actions">
+              <button type="submit" class="button" id="contactSubmitBtn">Send message</button>
+              <a class="more" href="/en/pricing#calculator">Price calculator</a>
             </div>
-          </div>
-        </section>
-
-        <section class="section contact-booking-section" id="booking">
-          <div class="container">
-            <div class="booking-card">
-              <div class="booking-copy">
-                <p class="eyebrow" data-i18n="booking.label">Booking</p>
-                <h2 data-i18n="booking.title">If you'd rather walk through the project live, let's talk.</h2>
-                <p class="section-text" data-i18n="booking.description">If a short call is the easiest way to align on goals, scope, and next steps, you can book a time here.</p>
-                <p class="booking-note" data-i18n="booking.note">If you already have the details ready, the contact form is still the best starting point.</p>
-              </div>
-              <div class="booking-actions">
-                <a href="#booking" class="btn btn-primary" data-booking-link data-i18n="booking.cta">Book a call</a>
-                <a href="#contactForm" class="btn btn-secondary" data-i18n="booking.secondary">Send a project brief</a>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-      <footer class="footer">
-        <div class="container footer-inner footer-grid">
-          <div class="footer-brand">
-            <p data-i18n="footer.rights">© 2026 Pataki Attila Bence</p>
-            <p class="footer-note">Personal portfolio and service website.</p>
-          </div>
-          <nav class="footer-column" aria-label="Footer site links">
-            <h2 class="footer-heading">SITE</h2>
-            <div class="footer-links"><a href="/en/">Home</a><a href="/en/pricing">Pricing</a><a href="/en/projects">Projects</a><a href="/en/blog">Blog</a><a href="/en/contact">Contact</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Social links">
-            <h2 class="footer-heading">SOCIAL</h2>
-            <div class="footer-links"><a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Jogi oldalak">
-            <h2 class="footer-heading">JOGI</h2>
-            <div class="footer-links"><a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a><a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a><a href="/cookie-tajekoztato">Cookie tájékoztató</a><a href="/impresszum">Impresszum</a></div>
-          </nav>
+            <p id="formStatus" role="status" aria-live="polite"></p>
+            <a class="quote-privacy" href="/adatkezelesi-tajekoztato" hreflang="hu">Privacy notice (in Hungarian)</a>
+          </form>
+          <noscript><p>Enable JavaScript for the form, or email me directly. <a href="mailto:patakiattila987@gmail.com">patakiattila987@gmail.com</a></p></noscript>
         </div>
-      </footer>
-    </div>
-    <script type="module" src="../assets/scripts/main.js"></script>
+        <div class="quote-links">
+          <a class="more" href="mailto:patakiattila987@gmail.com">patakiattila987@gmail.com</a>
+          <p>Hungary</p>
+          <div>
+            <a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+        </div>
+      </div>
+      <section id="booking" class="quote-booking" aria-labelledby="bookingHeading">
+        <div>
+          <p class="eyebrow">Free introductory call</p>
+          <h2 id="bookingHeading">Prefer a conversation?</h2>
+          <p>Let’s talk through what you’d like to achieve and where to start.</p>
+        </div>
+        <a class="button" href="https://calendly.com/pataky02/intro-call" data-booking-link target="_blank" rel="noopener noreferrer">Book a call</a>
+      </section>
+    </main>
+    <footer class="end">
+      <div class="wrap end-grid">
+        <div class="end-brand"><a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a><p>Websites and custom software</p></div>
+        <nav aria-label="Pages"><h2 class="eyebrow">Pages</h2><a href="/en/">Home</a> <a href="/en/projects">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a> <a href="/en/contact" aria-current="page">Contact</a></nav>
+        <nav aria-label="Social"><h2 class="eyebrow">Social</h2><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a></nav>
+        <nav aria-label="Legal"><h2 class="eyebrow">Legal</h2><a href="/adatkezelesi-tajekoztato">Privacy notice</a> <a href="/szolgaltatasi-feltetelek">Terms of service</a> <a href="/cookie-tajekoztato">Cookie notice</a> <a href="/impresszum">Legal notice</a></nav>
+      </div>
+      <div class="wrap end-note"><span>© 2026 Pataki Attila Bence</span><a href="#top">Back to top ↑</a></div>
+    </footer>
+    <script type="module" src="/assets/scripts/main.js"></script>
   </body>
 </html>

@@ -1,0 +1,235 @@
+/* Services, articles and other reading pages. */
+.guide {
+  --guide-space: clamp(40px, 5vw, 72px);
+  --guide-gap: clamp(24px, 6vw, 100px);
+  overflow-wrap: anywhere;
+}
+.guide :is(h1,h2,h3) {
+  letter-spacing: -.042em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.guide h1 {
+  margin-block: 24px;
+  font-size: clamp(44px, 5.85vw, 84px);
+  letter-spacing: -.05em;
+  line-height: 1.04;
+}
+.guide h2 { font-size: clamp(30px, 2.85vw, 42px); }
+.guide h3 { font-size: clamp(22px, 2vw, 27px); }
+.guide :is(h1,h2) em {
+  color: var(--accent);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.037em;
+}
+.guide :where(p:not(.eyebrow),li,dd) {
+  color: var(--muted);
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.52;
+  letter-spacing: -.016em;
+}
+.guide :where(h1,h2,h3,strong) { color: var(--ink); }
+.guide :where(.guide-lead,.section-text,.guide-invite p) {
+  max-width: 46ch;
+  font-size: clamp(19px, 1.57vw, 23px);
+  line-height: 1.44;
+}
+.guide :is(.more,.button) { white-space: normal; }
+.guide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 30px; margin-top: 32px; }
+.guide :where(.guide-top,.guide-process,.guide-split,.guide-invite,.guide-title,.guide-reading,.section,.content-hero) {
+  padding-block: var(--guide-space);
+  border-bottom: 1px solid var(--line);
+}
+.guide :where(.guide-top,.guide-split,.guide-invite,.content-grid-two,.guide-reading) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--guide-gap);
+  align-items: start;
+}
+.guide :where(.guide-invite,.guide-reading,.section:last-child) { border-bottom: 0; }
+.guide-invite { align-items: center; }
+.guide-invite h2 { font-size: clamp(40px, 4.65vw, 68px); }
+.guide-top { align-items: center; }
+.guide-top h1 { font-size: clamp(44px, 5.15vw, 74px); }
+.guide-top h1 em, .guide-invite em { display: block; }
+.guide-feature { display: block; }
+.guide-shot { border-radius: 14px; overflow: hidden; background: var(--surface); }
+.guide-shot img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; height: auto; display: block; }
+.guide-feature .more { margin-top: 18px; font-size: clamp(20px, 1.65vw, 25px); letter-spacing: -.035em; }
+.guide-feature span { display: block; color: var(--muted); font-size: 17px; margin-top: 4px; }
+.guide-feature:hover .more { color: var(--accent); }
+.guide-workflow {
+  padding: clamp(22px, 3.25vw, 52px);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.guide :where(.guide-workflow,.guide-process) ol { padding: 0; list-style: none; margin: 30px 0 0; }
+.guide-workflow ol { margin-bottom: 30px; }
+.guide-workflow li { position: relative; padding: 0 0 24px 32px; }
+.guide-workflow li:last-child { padding-bottom: 0; }
+.guide-workflow li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.guide-workflow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: 20px auto -4px 4px;
+  border-left: 1px solid var(--line);
+}
+.guide-workflow span { display: block; font-size: 16px; }
+.guide-workflow strong { font-size: clamp(20px, 1.85vw, 28px); letter-spacing: -.035em; }
+.guide-process ol, .guide-legal .resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 250px),1fr));
+  gap: clamp(24px, 4vw, 60px);
+}
+.guide-process li { counter-increment: step; }
+.guide-process li::before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  font: 14px/1.5 var(--mono);
+  color: var(--accent);
+  margin-bottom: 17px;
+}
+.guide-process p { margin-top: 12px; }
+.guide-split .eyebrow { margin-bottom: 12px; }
+.guide-split h2 + p { max-width: 55ch; margin-block: 20px; }
+.guide-questions h2 { margin-bottom: 20px; }
+.guide-questions details { border-top: 1px solid var(--line); }
+.guide-questions summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: 18px;
+  gap: 20px;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.guide-questions summary::-webkit-details-marker { display: none; }
+.guide-questions summary::after { content: "+"; color: var(--accent); font: 20px/1 var(--mono); }
+.guide-questions details[open] summary::after { content: "−"; }
+.guide-questions p { padding-bottom: 22px; }
+.guide-links .more {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+  letter-spacing: -.02em;
+}
+.guide-links .more:first-child { padding-top: 0; }
+
+/* Article index and reading measure. */
+.guide-blog h1 { font-size: clamp(41px, 4.75vw, 70px); }
+.guide-index article {
+  display: grid;
+  align-items: start;
+  position: relative;
+  grid-template-columns: minmax(160px, .28fr) 1fr auto;
+  padding-block: clamp(30px, 3.5vw, 55px);
+  border-bottom: 1px solid var(--line);
+  gap: 32px;
+}
+.guide-index .eyebrow { margin-top: 8px; }
+.guide-index p { max-width: 63ch; margin-top: 14px; }
+.guide-index a::after { content: ""; position: absolute; inset: 0; }
+.guide-arrow {
+  display: grid;
+  place-items: center;
+  font: 24px/1 system-ui,sans-serif;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+}
+.guide-index article:is(:hover,:focus-within) a, .guide-questions summary:hover { color: var(--accent); }
+.guide-index article:is(:hover,:focus-within) .guide-arrow { color: var(--paper); background: var(--ink); }
+.guide-title h1 { max-width: 24ch; }
+.guide-title .guide-lead, .guide-legal .section-text { max-width: 70ch; }
+.guide-title a:hover { text-decoration: underline; }
+.guide-title time, .guide-legal .article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font: 13px/1.55 var(--mono);
+  color: var(--muted);
+  margin-top: 25px;
+}
+.guide-reading {
+  grid-template-columns: minmax(0, 760px) minmax(245px, .5fr);
+  justify-content: space-between;
+}
+.guide-prose :where(p,li) { font-size: clamp(18px, 1.44vw, 21px); line-height: 1.67; color: var(--ink); }
+.guide-prose h2 { margin: 1.5em 0 .58em; font-size: clamp(27px, 2.3vw, 35px); }
+.guide-reading .guide-links h2 { font-size: 24px; margin-bottom: 15px; }
+.guide-reading .guide-links .more { font-size: 16px; }
+.guide-prose ul, .guide-legal ul { padding-inline-start: 1.2em; }
+.guide-prose li + li, .guide-legal li + li { margin-top: .55em; }
+.guide-prose li::marker, .guide-legal li::marker { color: var(--accent); }
+.guide-rates { border-radius: 14px; background: var(--surface); padding: clamp(22px, 3vw, 42px); }
+.guide-rates h2 { margin: 0; }
+.guide-rates dl { margin: 18px 0; }
+.guide-rates dl div, .guide-legal dl div {
+  padding-block: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.guide-rates dt { flex: 1 1 230px; }
+.guide-rates dd { color: var(--ink); font-weight: 700; margin: 0; }
+.guide-rates p { margin-bottom: 22px; font-size: 16px; color: var(--muted); }
+
+/* Legal document types share a consistent, accessible reading rhythm. */
+.guide-legal h1 { font-size: clamp(36px, 5.15vw, 74px); }
+.guide-legal :where(h2,h3) { margin-bottom: 18px; }
+.guide-legal .section-heading { margin-bottom: 32px; }
+.guide-legal .section-heading .eyebrow { margin-bottom: 16px; }
+.guide-legal .content-panel p + p { margin-top: 1em; }
+.guide-legal .guide-link { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.guide-legal .guide-link:hover { color: var(--accent); }
+.guide-legal dl { margin: 0; }
+.guide-legal dt { flex: 1 0 125px; font-weight: 700; }
+.guide-legal dd { flex: 1 1 260px; margin: 0; }
+.guide-missing > section { padding-block: clamp(68px, 11vw, 186px); }
+.guide-missing h1 { max-width: 16ch; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .guide-shot img { transition: transform .45s ease-out; }
+  .guide-feature:is(:hover,:focus-visible) img { transform: scale(1.025); }
+  .guide-arrow, .guide-index a { transition: color .18s ease, background-color .18s ease; }
+}
+@media (max-width: 860px) {
+  .guide :where(.guide-top,.guide-split,.guide-invite,.content-grid-two,.guide-reading) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .guide-top h1, .guide-missing h1 { font-size: clamp(39px, 9.75vw, 74px); }
+  .guide-top .guide-lead { max-width: 56ch; }
+  .guide-index article { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+  .guide-index .eyebrow { grid-column: 1 / -1; margin: 0; }
+  .guide-index h2 { font-size: clamp(25px, 5.1vw, 35px); }
+  .guide-arrow { width: 37px; height: 37px; font-size: 19px; }
+  .guide-process ol { grid-template-columns: 1fr; }
+  .guide-process li::before { margin-bottom: 7px; }
+  .guide-actions { gap: 17px 22px; }
+}
+@media (max-width: 480px) {
+  .guide-post h1, .guide-legal h1, .guide-invite h2 { font-size: clamp(32px, 9vw, 42px); }
+  .guide-top h1 { font-size: clamp(33px, 9.6vw, 46px); }
+  .guide-index article > div { grid-column: 1 / -1; }
+  .guide-index .guide-arrow { grid-area: 1 / 2; }
+  .guide-index .eyebrow { grid-column: 1; align-self: center; }
+}

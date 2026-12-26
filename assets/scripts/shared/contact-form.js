@@ -7,6 +7,14 @@ export function initContactForm({ t }) {
 
   if (!form || !formStatus || !submitButton) return;
 
+  const projectType = form.elements.namedItem("projectType");
+  const projectLabel = form.querySelector("[data-current-project]");
+  function updateProjectLabel() {
+    if (projectLabel) projectLabel.textContent = projectType.selectedOptions[0]?.textContent || "";
+  }
+  projectType.addEventListener("change", updateProjectLabel);
+  updateProjectLabel();
+
   function clearStatus() {
     formStatus.textContent = "";
     formStatus.classList.remove("is-success", "is-error");
@@ -79,12 +87,17 @@ export function initContactForm({ t }) {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (submitButton.disabled) return;
     clearStatus();
 
     const payload = getPayload();
     const validationError = validate(payload);
     if (validationError) {
       setStatus(validationError, "error");
+      const field = form.querySelector('[aria-invalid="true"]');
+      const details = field?.closest("details");
+      if (details) details.open = true;
+      field?.focus();
       return;
     }
 
@@ -101,6 +114,7 @@ export function initContactForm({ t }) {
       if (!response.ok) throw new Error(result.error || t("form.genericError"));
 
       form.reset();
+      updateProjectLabel();
       ["name", "email", "projectType", "message"].forEach((fieldName) => {
         const field = form.elements.namedItem(fieldName);
         if (field instanceof HTMLElement) markValidity(field, true);
@@ -114,9 +128,6 @@ export function initContactForm({ t }) {
     }
   });
 
-  document.addEventListener("app:languagechange", () => {
-    updateIdleLabel();
-  });
 
   updateIdleLabel();
 }

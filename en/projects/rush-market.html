@@ -1,27 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      (() => {
-        const root = document.documentElement;
-        try {
-          const savedTheme = localStorage.getItem("theme");
-          const theme =
-            savedTheme === "light" || savedTheme === "dark"
-              ? savedTheme
-              : window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          root.setAttribute("data-theme", theme);
-          root.style.colorScheme = theme;
-        } catch {
-          root.setAttribute("data-theme", "dark");
-          root.style.colorScheme = "dark";
-        }
-      })();
-    </script>
     <title>Rush Market | Unity Gameplay Systems</title>
     <meta name="description" content="Unity business management game prototype focused on gameplay systems, inventory, order management, shelf restocking, and package handling." />
     <meta name="author" content="Pataki Attila Bence" />
@@ -30,7 +11,6 @@
     <link rel="alternate" hreflang="en" href="https://www.pataki-dev.hu/en/projects/rush-market" />
     <link rel="alternate" hreflang="x-default" href="https://www.pataki-dev.hu/projects/rush-market" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#08111f" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pataki Dev" />
     <meta property="og:title" content="Rush Market | Unity Gameplay Systems" />
@@ -48,14 +28,6 @@
     <meta name="twitter:description" content="Unity business management game prototype focused on gameplay systems, inventory, order management, shelf restocking, and package handling." />
     <meta name="twitter:image" content="https://www.pataki-dev.hu/Images/og-pataki-dev.jpg" />
     <meta name="twitter:image:alt" content="Rush Market | Unity Gameplay Systems" />
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../assets/styles/base.css" />
-    <link rel="stylesheet" href="../../assets/styles/project-detail.css" />
     <script type="application/ld+json">
 [
   {
@@ -102,143 +74,82 @@
   }
 ]
     </script>
-  <link rel="stylesheet" href="/assets/styles/editorial-site.css" /></head>
-  <body data-theme="dark">
-    <header class="topbar site-header">
-  <div class="container topbar-inner">
-    <a href="/en/" class="portfolio-logo">Pataki Attila Bence</a>
-    <nav class="nav" id="siteNav" aria-label="Primary navigation">
-      <div class="nav-links">
-              <a href="/en/#about" data-i18n="nav.about">About</a>
-              <a href="/en/#services" data-i18n="nav.services">Services</a>
-              <a href="/en/pricing" data-i18n="nav.pricing">Pricing</a>
-              <a href="/en/projects" data-i18n="nav.projects">Projects</a>
-              <a href="/en/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/en/contact" data-i18n="nav.contact">Contact</a>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+    <link rel="alternate icon" href="/favicon.ico?v=4">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+    <meta name="theme-color" content="#faf9f5">
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/styles/base.css">
+    <link rel="stylesheet" href="/assets/styles/work.css">
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <nav id="siteNav" aria-label="Main navigation"><a href="/en/projects">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a></nav>
+        <div class="tools">
+          <div class="languages" role="group" aria-label="Language"><a hreflang="hu" lang="hu" data-lang-url="/projects/rush-market" href="/projects/rush-market">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/projects/rush-market" href="/en/projects/rush-market" aria-current="true">EN</a></div>
+          <button type="button" class="theme-switch" id="themeToggle" aria-label="Switch theme"></button>
+          <a class="button" href="/en/contact">Contact</a>
+          <button type="button" class="menu-icon" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavOverlay"><span></span><span></span></button>
+        </div>
       </div>
-    </nav>
-    <div class="header-actions">
-      <div class="language-switcher" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang-btn="hu" data-lang-url="/projects/rush-market" aria-pressed="false">HU</button>
-            <button type="button" class="lang-btn is-active" data-lang-btn="en" data-lang-url="/en/projects/rush-market" aria-pressed="true">EN</button>
+    </header>
+    <dialog id="mobileNavOverlay" aria-label="Mobile navigation">
+      <div class="wrap mobile-top"><a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <button type="button" id="mobileNavClose" class="menu-icon" aria-label="Close menu" autofocus><span></span><span></span></button>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch theme">
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">☼</span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">◐</span>
-      </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNavOverlay">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-    <div class="mobile-nav-overlay site-mobile-nav" id="mobileNavOverlay" aria-hidden="true" inert>
-  <div class="mobile-nav-shell">
-    <div class="mobile-nav-header">
-      <a href="/en/" class="portfolio-logo">Pataki Attila Bence</a>
-      <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu"><span></span><span></span></button>
-    </div>
-    <nav class="mobile-nav-links" aria-label="Mobile navigation">
-              <a href="/en/#about" data-i18n="nav.about">About</a>
-              <a href="/en/#services" data-i18n="nav.services">Services</a>
-              <a href="/en/pricing" data-i18n="nav.pricing">Pricing</a>
-              <a href="/en/projects" data-i18n="nav.projects">Projects</a>
-              <a href="/en/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/en/contact" data-i18n="nav.contact">Contact</a>
-    </nav>
-    <div class="mobile-nav-footer">
-      <div class="language-switcher" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang-btn="hu" data-lang-url="/projects/rush-market" aria-pressed="false">HU</button>
-            <button type="button" class="lang-btn is-active" data-lang-btn="en" data-lang-url="/en/projects/rush-market" aria-pressed="true">EN</button>
+      <nav class="wrap mobile-links" aria-label="Mobile navigation"><a href="/en/projects">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a> <a href="/en/contact">Contact</a></nav>
+      <div class="wrap mobile-end"><div class="languages" role="group" aria-label="Language"><a hreflang="hu" lang="hu" data-lang-url="/projects/rush-market" href="/projects/rush-market">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/projects/rush-market" href="/en/projects/rush-market" aria-current="true">EN</a></div></div>
+    </dialog>
+    <main class="work wrap" id="main">
+      <a class="work-back" href="/en/projects">All work</a>
+      <div class="work-heading work-heading--rush-market">
+        <div>
+          <h1>Rush Market</h1>
+          <p class="eyebrow">Prototype &nbsp; / &nbsp; Unity 6</p>
+        </div>
+        <p>Rush Market is a shop management game prototype. Players stock shelves, pack orders and hand parcels over to a courier.</p>
       </div>
-    </div>
-  </div>
-</div>
-
-    <main>
-      <section class="project-hero">
-        <div class="container">
-          <div class="hero-card">
-            <p class="eyebrow">Unity Gameplay Systems</p>
-            <h1 class="hero-title">Rush Market</h1>
-            <p class="hero-description">A Unity-based prototype built around business management and order handling. My main responsibility is developing connected gameplay systems and player interactions that work together as a coherent flow.</p>
-            <div class="hero-meta">
-              <span class="meta-pill">In development</span>
-              <span class="meta-pill">Unity</span>
-              <span class="meta-pill">Gameplay systems</span>
-            </div>
-          </div>
+      <section class="work-note">
+        <h2>From shelf to courier</h2>
+        <div>
+          <p>Players pick up an item, take it to the packing table and check the order. The stock count and the list of open orders reflect the same changes.</p>
         </div>
       </section>
-
-      <section class="section">
-        <div class="container">
-          <div class="panel">
-            <h2>System preview</h2>
-            <div class="technical-preview" role="img" aria-label="Technical diagram of Rush Market gameplay systems">
-              <div class="technical-preview-grid">
-                <span class="technical-node">Player Interaction</span>
-                <span class="technical-node">Inventory</span>
-                <span class="technical-node">Orders</span>
-                <span class="technical-node">Packing</span>
-                <span class="technical-node">Shelf System</span>
-                <span class="technical-node">Courier Handoff</span>
-              </div>
-            </div>
-          </div>
+      <section class="work-note">
+        <h2>Shared product data</h2>
+        <div>
+          <p>I use Unity ScriptableObjects to hold product data. Inventory, orders, shelves and packing all refer to the same product definitions.</p>
         </div>
       </section>
-
-      <section class="section">
-        <div class="container content-grid">
-          <div class="main-column">
-            <article class="panel"><h2>The project</h2><p>Rush Market is a slower-paced business management game where the player fulfills orders, handles products, restocks shelves, prepares packages, and hands them over to couriers.</p></article>
-            <article class="panel highlight-box"><h2>Technical thinking</h2><p>One of the main challenges was making sure the gameplay systems do not behave like isolated features, but as parts of one connected game flow. Picking up products, inventory, orders, packing, and handoff all build on the same data models and states.</p></article>
-            <article class="panel"><h2>Systems and features</h2><ul class="feature-list"><li>First-person interaction system</li><li>ProductData ScriptableObject system</li><li>Player inventory</li><li>Order generation</li><li>Packing table workflow</li><li>Shelf product placement</li><li>Courier handoff</li><li>Active orders UI</li></ul></article>
-            <article class="panel"><h2>Next steps</h2><ul class="feature-list"><li>More advanced order generation</li><li>Progression and economy system</li><li>Automatic shelf arrangement</li><li>Additional product and store management features</li><li>Gameplay feel and visual feedback improvements</li></ul></article>
-          </div>
-          <aside class="side-column">
-            <article class="panel"><h2>My role</h2><ul class="role-list"><li>Unity gameplay systems development</li><li>Player interaction system</li><li>Inventory system</li><li>Order generation and order states</li><li>Packing workflow</li><li>Shelf restocking system</li><li>UI and HUD logic</li><li>Git and GitHub workflow</li></ul></article>
-            <article class="panel"><h2>Tech stack</h2><ul class="stack-badges" role="list"><li class="meta-pill">Unity 6</li><li class="meta-pill">C#</li><li class="meta-pill">ScriptableObject</li><li class="meta-pill">Git</li><li class="meta-pill">GitHub</li><li class="meta-pill">Blender</li><li class="meta-pill">Unity UI</li></ul></article>
-            <article class="panel links"><h2 data-i18n="project.linksTitle">Links</h2><ul class="link-list"><li><a href="/en/projects" data-i18n="project.links.projects">Back to portfolio projects</a></li><li><a href="/en/contact">Contact page</a></li></ul></article>
-          </aside>
+      <section class="work-note">
+        <h2>My contribution</h2>
+        <div>
+          <p>I’m developing player interactions, order generation and courier handoff in C#. The economy and progression systems are planned as later steps.</p>
         </div>
       </section>
-
-      <section class="section project-cta-section">
-        <div class="container">
-          <div class="panel project-cta">
-            <h2 data-i18n="project.cta.title">Planning a similar system?</h2>
-            <p data-i18n="project.cta.text">If you need a website, web app, automation workflow, or API integration that solves a real business problem, send me the project context and I will help shape the next step.</p>
-            <div class="project-cta-actions">
-              <a href="/en/contact" class="btn btn-primary" data-i18n="project.cta.primary">Start a project</a>
-              <a href="/en/projects" class="btn btn-secondary" data-i18n="project.cta.secondary">Back to projects</a>
-            </div>
-          </div>
-        </div>
+      <section class="work-book">
+        <h2>What can we build together?</h2>
+        <a class="button" href="/en/contact">Tell me about your project</a>
       </section>
     </main>
-      <footer class="footer">
-        <div class="container footer-inner footer-grid">
-          <div class="footer-brand">
-            <p data-i18n="footer.rights">© 2026 Pataki Attila Bence</p>
-            <p class="footer-note">Personal portfolio and service website.</p>
-          </div>
-          <nav class="footer-column" aria-label="Footer site links">
-            <h2 class="footer-heading">SITE</h2>
-            <div class="footer-links"><a href="/en/">Home</a><a href="/en/pricing">Pricing</a><a href="/en/projects">Projects</a><a href="/en/blog">Blog</a><a href="/en/contact">Contact</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Social links">
-            <h2 class="footer-heading">SOCIAL</h2>
-            <div class="footer-links"><a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Jogi oldalak">
-            <h2 class="footer-heading">JOGI</h2>
-            <div class="footer-links"><a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a><a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a><a href="/cookie-tajekoztato">Cookie tájékoztató</a><a href="/impresszum">Impresszum</a></div>
-          </nav>
-        </div>
-      </footer>
-    <script type="module" src="../../assets/scripts/project-page.js"></script>
+    <footer class="end">
+      <div class="wrap end-grid">
+        <div class="end-brand"><a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a><p>Websites and custom software</p></div>
+        <nav aria-label="Pages"><h2 class="eyebrow">Pages</h2><a href="/en/">Home</a> <a href="/en/projects">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a> <a href="/en/contact">Contact</a></nav>
+        <nav aria-label="Social"><h2 class="eyebrow">Social</h2><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a></nav>
+        <nav aria-label="Legal"><h2 class="eyebrow">Legal</h2><a href="/adatkezelesi-tajekoztato">Privacy notice</a> <a href="/szolgaltatasi-feltetelek">Terms of service</a> <a href="/cookie-tajekoztato">Cookie notice</a> <a href="/impresszum">Legal notice</a></nav>
+      </div>
+      <div class="wrap end-note"><span>© 2026 Pataki Attila Bence</span><a href="#top">Back to top ↑</a></div>
+    </footer>
+    <script type="module" src="/assets/scripts/main.js"></script>
   </body>
 </html>

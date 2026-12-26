@@ -1,27 +1,8 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      (() => {
-        const root = document.documentElement;
-        try {
-          const savedTheme = localStorage.getItem("theme");
-          const theme =
-            savedTheme === "light" || savedTheme === "dark"
-              ? savedTheme
-              : window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          root.setAttribute("data-theme", theme);
-          root.style.colorScheme = theme;
-        } catch {
-          root.setAttribute("data-theme", "dark");
-          root.style.colorScheme = "dark";
-        }
-      })();
-    </script>
     <title>Coachtimize coaching platform | Full-stack esettanulmány</title>
     <meta name="description" content="Full-stack esettanulmány a Coachtimize coaching platformról ügyfélkezeléssel, edzésterv workflow-val és strukturált backend logikával." />
     <meta name="author" content="Pataki Attila Bence" />
@@ -30,7 +11,6 @@
     <link rel="alternate" hreflang="en" href="https://www.pataki-dev.hu/en/projects/coachtimize" />
     <link rel="alternate" hreflang="x-default" href="https://www.pataki-dev.hu/projects/coachtimize" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#08111f" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pataki Dev" />
     <meta property="og:title" content="Coachtimize coaching platform | Full-stack esettanulmány" />
@@ -48,14 +28,6 @@
     <meta name="twitter:description" content="Full-stack esettanulmány a Coachtimize coaching platformról ügyfélkezeléssel, edzésterv workflow-val és strukturált backend logikával." />
     <meta name="twitter:image" content="https://www.pataki-dev.hu/Images/og-pataki-dev.jpg" />
     <meta name="twitter:image:alt" content="Coachtimize coaching platform | Full-stack esettanulmány" />
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../assets/styles/base.css" />
-    <link rel="stylesheet" href="../assets/styles/project-detail.css" />
     <script type="application/ld+json">
 [
   {
@@ -102,138 +74,86 @@
   }
 ]
     </script>
-  <link rel="stylesheet" href="/assets/styles/editorial-site.css" /></head>
-  <body data-theme="dark">
-                <header class="topbar site-header">
-  <div class="container topbar-inner">
-    <a href="/" class="portfolio-logo">Pataki Attila Bence</a>
-    <nav class="nav" id="siteNav" aria-label="Fő navigáció">
-      <div class="nav-links">
-              <a href="/#about" data-i18n="nav.about">Rólam</a>
-              <a href="/#services" data-i18n="nav.services">Szolgáltatások</a>
-              <a href="/arazas" data-i18n="nav.pricing">Árazás</a>
-              <a href="/projektek" data-i18n="nav.projects">Projektek</a>
-              <a href="/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/kapcsolat" data-i18n="nav.contact">Kapcsolat</a>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+    <link rel="alternate icon" href="/favicon.ico?v=4">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+    <meta name="theme-color" content="#faf9f5">
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/styles/base.css">
+    <link rel="stylesheet" href="/assets/styles/work.css">
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Ugrás a tartalomra</a>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <nav id="siteNav" aria-label="Fő navigáció"><a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas">Árak</a> <a href="/#about">Rólam</a> <a href="/blog">Blog</a></nav>
+        <div class="tools">
+          <div class="languages" role="group" aria-label="Nyelvválasztó"><a hreflang="hu" lang="hu" data-lang-url="/projects/coachtimize" href="/projects/coachtimize" aria-current="true">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/projects/coachtimize" href="/en/projects/coachtimize">EN</a></div>
+          <button type="button" class="theme-switch" id="themeToggle" aria-label="Téma váltása"></button>
+          <a class="button" href="/kapcsolat">Kapcsolat</a>
+          <button type="button" class="menu-icon" id="navToggle" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mobileNavOverlay"><span></span><span></span></button>
+        </div>
       </div>
-    </nav>
-    <div class="header-actions">
-      <div class="language-switcher" role="group" aria-label="Nyelvválasztó">
-            <button type="button" class="lang-btn is-active" data-lang-btn="hu" data-lang-url="/projects/coachtimize" aria-pressed="true">HU</button>
-            <button type="button" class="lang-btn" data-lang-btn="en" data-lang-url="/en/projects/coachtimize" aria-pressed="false">EN</button>
+    </header>
+    <dialog id="mobileNavOverlay" aria-label="Mobil navigáció">
+      <div class="wrap mobile-top"><a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <button type="button" id="mobileNavClose" class="menu-icon" aria-label="Menü bezárása" autofocus><span></span><span></span></button>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Téma váltása">
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">☼</span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">◐</span>
-      </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Navigáció megnyitása" aria-expanded="false" aria-controls="mobileNavOverlay">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-    <div class="mobile-nav-overlay site-mobile-nav" id="mobileNavOverlay" aria-hidden="true" inert>
-  <div class="mobile-nav-shell">
-    <div class="mobile-nav-header">
-      <a href="/" class="portfolio-logo">Pataki Attila Bence</a>
-      <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Menü bezárása"><span></span><span></span></button>
-    </div>
-    <nav class="mobile-nav-links" aria-label="Mobil navigáció">
-              <a href="/#about" data-i18n="nav.about">Rólam</a>
-              <a href="/#services" data-i18n="nav.services">Szolgáltatások</a>
-              <a href="/arazas" data-i18n="nav.pricing">Árazás</a>
-              <a href="/projektek" data-i18n="nav.projects">Projektek</a>
-              <a href="/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/kapcsolat" data-i18n="nav.contact">Kapcsolat</a>
-    </nav>
-    <div class="mobile-nav-footer">
-      <div class="language-switcher" role="group" aria-label="Nyelvválasztó">
-            <button type="button" class="lang-btn is-active" data-lang-btn="hu" data-lang-url="/projects/coachtimize" aria-pressed="true">HU</button>
-            <button type="button" class="lang-btn" data-lang-btn="en" data-lang-url="/en/projects/coachtimize" aria-pressed="false">EN</button>
+      <nav class="wrap mobile-links" aria-label="Mobil navigáció"><a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas">Árak</a> <a href="/#about">Rólam</a> <a href="/blog">Blog</a> <a href="/kapcsolat">Kapcsolat</a></nav>
+      <div class="wrap mobile-end"><div class="languages" role="group" aria-label="Nyelvválasztó"><a hreflang="hu" lang="hu" data-lang-url="/projects/coachtimize" href="/projects/coachtimize" aria-current="true">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/projects/coachtimize" href="/en/projects/coachtimize">EN</a></div></div>
+    </dialog>
+    <main class="work wrap" id="main">
+      <a class="work-back" href="/projektek">Összes munka</a>
+      <div class="work-heading work-heading--coachtimize">
+        <div>
+          <h1>Coachtimize</h1>
+          <p class="eyebrow">Edzői platform &nbsp; / &nbsp; Webalkalmazás</p>
+        </div>
+        <p>A Coachtimize-ban az edző egy helyen kezelheti az ügyfeleit, oszthatja ki az edzésterveket és válaszolhat az üzenetekre.</p>
       </div>
-    </div>
-  </div>
-</div>
-    <main>
-      <section class="project-hero">
-        <div class="container">
-          <div class="hero-card">
-            <p class="eyebrow" data-i18n="project.coachtimize.eyebrow">Full-Stack alkalmazás</p>
-            <h1 class="hero-title" data-i18n="project.coachtimize.title">Coachtimize</h1>
-            <p class="hero-description" data-i18n="project.coachtimize.description">Egy full-stack coaching platform, amely segít az edzőknek ügyfeleket kezelni, edzésterveket kiosztani és egy helyen kommunikálni. Strukturált backend logikával, hitelesítéssel és workflow-alapú rendszerarchitektúrával készült.</p>
-            <div class="hero-meta">
-              <span class="meta-pill" data-i18n="project.coachtimize.meta1">Állapot: Elkészült projekt</span>
-              <span class="meta-pill" data-i18n="project.coachtimize.meta2">Fókusz: Full-Stack fejlesztés</span>
-              <span class="meta-pill" data-i18n="project.coachtimize.meta3">Típus: Coaching platform</span>
-            </div>
-          </div>
+      <div class="work-shots">
+        <a href="/Images/coachtimize-login-960.jpg"><img src="/Images/coachtimize-login-960.jpg" alt="Bejelentkezés" width="960" height="680" decoding="async"></a>
+        <a href="/Images/coachtimize-dashboard-960.jpg"><img src="/Images/coachtimize-dashboard-960.jpg" alt="Edzői áttekintés" width="960" height="684" decoding="async"></a>
+      </div>
+      <section class="work-note">
+        <h2>Az edző nézete</h2>
+        <div>
+          <p>Az áttekintőből elérhetők az ügyfélprofilok. Az edző kiválasztja a megfelelő profilt, majd személyre szabott tervet rendelhet hozzá.</p>
         </div>
       </section>
-
-      <section class="section">
-        <div class="container">
-          <div class="panel">
-            <h2 data-i18n="project.preview">Termék előnézet</h2>
-            <div class="mockup-grid">
-              <div class="mockup"><img src="../Images/coachtimize-login-960.jpg" srcset="../Images/coachtimize-login-960.jpg 960w, ../Images/coachtimize-login.png 1253w" sizes="(max-width: 980px) calc(100vw - 44px), 50vw" alt="Coachtimize bejelentkezési képernyő" width="1253" height="887" loading="lazy" decoding="async" data-i18n="project.coachtimize.loginAlt" data-i18n-attr="alt" /></div>
-              <div class="mockup"><img src="../Images/coachtimize-dashboard-960.jpg" srcset="../Images/coachtimize-dashboard-960.jpg 960w, ../Images/coachtimize-dashboard.png 1248w" sizes="(max-width: 980px) calc(100vw - 44px), 50vw" alt="Coachtimize dashboard" width="1248" height="889" loading="lazy" decoding="async" data-i18n="project.coachtimize.dashboardAlt" data-i18n-attr="alt" /></div>
-            </div>
-          </div>
+      <section class="work-note">
+        <h2>Belépés és jogosultságok</h2>
+        <div>
+          <p>Az edző több ügyféllel dolgozik, a sportolónak a saját tervére van szüksége. Az adatbázist, a beléptetést és a hozzáféréseket ehhez a két eltérő szerepkörhöz terveztem.</p>
         </div>
       </section>
-
-      <section class="section">
-        <div class="container content-grid">
-          <div class="main-column">
-            <article class="panel"><h2 data-i18n="project.coachtimize.problemTitle">Milyen problémát old meg</h2><p data-i18n="project.coachtimize.problemText1">Az edzők gyakran több különálló eszközben kezelik az ügyfeleket, az edzésterveket, az időpontokat és a kommunikációt. Ez felesleges súrlódást okoz, megnehezíti a követést, és még az egyszerű műveleteket is manuális teherként hagyja meg.</p><p data-i18n="project.coachtimize.problemText2">Központosított rendszer nélkül az ügyféladatok és a coaching workflow-k egyre nehezebben követhetők következetesen, főleg ahogy nő az ügyfélszám.</p></article>
-            <article class="panel"><h2 data-i18n="project.coachtimize.whyTitle">Miért építettem</h2><p data-i18n="project.coachtimize.whyText1">A Coachtimize-ot azért építettem, hogy túllépjek az elszigetelt feature-ökön, és egy valódi termékszintű workflow-ban gondolkodjak. Olyan projektet akartam, ahol a szerepkörök, az adatkapcsolatok és a napi használhatóság egyszerre számítanak.</p><p data-i18n="project.coachtimize.whyText2">A coaching domain ehhez jó terep volt, mert világos üzleti logikát, ismétlődő folyamatokat és elég komplexitást ad ahhoz, hogy az architektúra- és UX-döntéseknek is valódi súlya legyen.</p></article>
-            <article class="panel highlight-box"><h2 data-i18n="project.coachtimize.solutionTitle">A megoldás</h2><p data-i18n="project.coachtimize.solutionText1">A Coachtimize azért készült, hogy ezeket a folyamatokat egyetlen rendszerbe rendezze. Segíti az ügyfélkezelést, az edzéstervek kiosztását, a hatékonyabb kommunikációt, és egy strukturált dashboardból teszi kezelhetővé a munkát.</p><p data-i18n="project.coachtimize.solutionText2">A cél egy olyan termék volt, amely gyakorlatiasnak és valódi produktumnak érződik, nem csak technikailag működőnek.</p></article>
-            <article class="panel"><h2 data-i18n="project.coachtimize.featuresTitle">Fő funkciók</h2><ul class="feature-list"><li data-i18n="project.coachtimize.feature1">Ügyfélkezelés és strukturált profilok</li><li data-i18n="project.coachtimize.feature2">Személyre szabott edzéstervek kiosztása</li><li data-i18n="project.coachtimize.feature3">Hitelesítés és szerepkör alapú hozzáférés</li><li data-i18n="project.coachtimize.feature4">Dashboard a workflow áttekintéséhez</li><li data-i18n="project.coachtimize.feature5">Edző-ügyfél kommunikációs funkciók</li></ul></article>
-            <article class="panel"><h2 data-i18n="project.coachtimize.challengesTitle">Kihívások és gondolkodás</h2><p data-i18n="project.coachtimize.challengesText1">Az egyik fő kihívás egy olyan rendszer tervezése volt, amely támogatja a valódi coaching workflow-kat anélkül, hogy túlterhelt vagy nehezen használható lenne. Az ilyen platformhoz tiszta adatszerkezet kell, de közben érthető és hatékony frontend is.</p><p data-i18n="project.coachtimize.challengesText2">Ugyanilyen fontos volt végiggondolni, hogyan áll össze a backend logika, a hitelesítés és a felhasználói műveletek egy koherens termékélménnyé.</p></article>
-            <article class="panel"><h2 data-i18n="project.coachtimize.outcomeTitle">Eredmény</h2><p data-i18n="project.coachtimize.outcomeText1">Ez a projekt sokat erősített a full-stack gondolkodásomban, a backend struktúrában és abban, hogyan építsek rendszert egy valós felhasználási esetre.</p><p data-i18n="project.coachtimize.outcomeText2">Még fontosabb, hogy segített túllépni az elszigetelt feature-ökön, és workflow-kban, szerepkörökben és termékarchitektúrában gondolkodni.</p></article>
-          </div>
-          <aside class="side-column">
-            <article class="panel"><h2 data-i18n="project.coachtimize.roleTitle">Szerepem</h2><ul class="role-list"><li data-i18n="project.coachtimize.role1">Full-stack fejlesztés</li><li data-i18n="project.coachtimize.role2">Backend logika tervezése</li><li data-i18n="project.coachtimize.role3">Adatbázis-struktúra tervezése</li><li data-i18n="project.coachtimize.role4">Frontend UI megvalósítás</li><li data-i18n="project.coachtimize.role5">Workflow-alapú rendszertervezés</li></ul></article>
-            <article class="panel"><h2 data-i18n="project.coachtimize.stackTitle">Tech stack</h2><ul class="stack-badges" role="list"><li class="meta-pill" data-i18n="project.coachtimize.stack1">HTML</li><li class="meta-pill" data-i18n="project.coachtimize.stack2">CSS</li><li class="meta-pill" data-i18n="project.coachtimize.stack3">JavaScript</li><li class="meta-pill" data-i18n="project.coachtimize.stack4">Node.js</li><li class="meta-pill" data-i18n="project.coachtimize.stack5">Hitelesítési logika</li><li class="meta-pill" data-i18n="project.coachtimize.stack6">Adatbázis-kezelés</li></ul></article>
-            <article class="panel links"><h2 data-i18n="project.linksTitle">Linkek</h2><ul class="link-list"><li><a href="/projektek" data-i18n="project.links.projects">Vissza a portfólió projektekhez</a></li><li><a href="/kapcsolat" data-i18n="project.links.contact">Kapcsolat szekció</a></li></ul></article>
-          </aside>
+      <section class="work-note">
+        <h2>Fejlesztés</h2>
+        <div>
+          <p>A HTML-, CSS- és JavaScript-felület mellett a Node.js-ben futó alkalmazáslogikát és az adatbázis-kapcsolatokat is én készítettem.</p>
         </div>
       </section>
-
-      <section class="section project-cta-section">
-        <div class="container">
-          <div class="panel project-cta">
-            <h2 data-i18n="project.cta.title">Hasonló rendszert építenél?</h2>
-            <p data-i18n="project.cta.text">Ha weboldalra, webalkalmazásra, automatizációs workflow-ra vagy API integrációra van szükséged egy valós üzleti probléma megoldásához, küldd el a projekt kontextusát, és segítek tisztázni a következő lépést.</p>
-            <div class="project-cta-actions">
-              <a href="/kapcsolat" class="btn btn-primary" data-i18n="project.cta.primary">Projekt indítása</a>
-              <a href="/projektek" class="btn btn-secondary" data-i18n="project.cta.secondary">Vissza a projektekhez</a>
-            </div>
-          </div>
-        </div>
+      <section class="work-book">
+        <h2>Min dolgozzunk együtt?</h2>
+        <a class="button" href="/kapcsolat">Beszéljünk a projektről</a>
       </section>
     </main>
-      <footer class="footer">
-        <div class="container footer-inner footer-grid">
-          <div class="footer-brand">
-            <p data-i18n="footer.rights">© 2026 Pataki Attila Bence</p>
-            <p class="footer-note">Személyes portfólió és szolgáltatói weboldal.</p>
-          </div>
-          <nav class="footer-column" aria-label="Oldaltérkép">
-            <h2 class="footer-heading">OLDAL</h2>
-            <div class="footer-links"><a href="/">Kezdőlap</a><a href="/arazas">Árazás</a><a href="/projektek">Projektek</a><a href="/blog">Blog</a><a href="/kapcsolat">Kapcsolat</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Közösségi linkek">
-            <h2 class="footer-heading">KÖZÖSSÉG</h2>
-            <div class="footer-links"><a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Jogi oldalak">
-            <h2 class="footer-heading">JOGI</h2>
-            <div class="footer-links"><a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a><a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a><a href="/cookie-tajekoztato">Cookie tájékoztató</a><a href="/impresszum">Impresszum</a></div>
-          </nav>
-        </div>
-      </footer>
-    <script type="module" src="../assets/scripts/project-page.js"></script>
+    <footer class="end">
+      <div class="wrap end-grid">
+        <div class="end-brand"><a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a><p>Weboldalak és egyedi rendszerek</p></div>
+        <nav aria-label="Oldalak"><h2 class="eyebrow">Oldalak</h2><a href="/">Kezdőlap</a> <a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas">Árak</a> <a href="/#about">Rólam</a> <a href="/blog">Blog</a> <a href="/kapcsolat">Kapcsolat</a></nav>
+        <nav aria-label="Közösség"><h2 class="eyebrow">Közösség</h2><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a></nav>
+        <nav aria-label="Jogi"><h2 class="eyebrow">Jogi</h2><a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a> <a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a> <a href="/cookie-tajekoztato">Cookie tájékoztató</a> <a href="/impresszum">Impresszum</a></nav>
+      </div>
+      <div class="wrap end-note"><span>© 2026 Pataki Attila Bence</span><a href="#top">Vissza az elejére ↑</a></div>
+    </footer>
+    <script type="module" src="/assets/scripts/main.js"></script>
   </body>
 </html>

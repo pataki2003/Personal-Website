@@ -1,27 +1,8 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      (() => {
-        const root = document.documentElement;
-        try {
-          const savedTheme = localStorage.getItem("theme");
-          const theme =
-            savedTheme === "light" || savedTheme === "dark"
-              ? savedTheme
-              : window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          root.setAttribute("data-theme", theme);
-          root.style.colorScheme = theme;
-        } catch {
-          root.setAttribute("data-theme", "dark");
-          root.style.colorScheme = "dark";
-        }
-      })();
-    </script>
     <title>Milyen folyamatokat érdemes automatizálni? | Pataki Attila Bence</title>
     <meta name="description" content="Gyakorlati útmutató vállalkozásoknak: milyen admin, leadkezelési, ügyfélkommunikációs és API-alapú folyamatokat érdemes automatizálni." />
     <meta name="author" content="Pataki Attila Bence" />
@@ -30,7 +11,6 @@
     <link rel="alternate" hreflang="en" href="https://www.pataki-dev.hu/en/blog/business-processes-to-automate" />
     <link rel="alternate" hreflang="x-default" href="https://www.pataki-dev.hu/blog/milyen-folyamatokat-erdemes-automatizalni" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#08111f" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pataki Dev" />
     <meta property="og:title" content="Milyen folyamatokat érdemes automatizálni? | Pataki Attila Bence" />
@@ -48,14 +28,6 @@
     <meta name="twitter:description" content="Gyakorlati útmutató vállalkozásoknak: milyen admin, leadkezelési, ügyfélkommunikációs és API-alapú folyamatokat érdemes automatizálni." />
     <meta name="twitter:image" content="https://www.pataki-dev.hu/Images/og-pataki-dev.jpg" />
     <meta name="twitter:image:alt" content="Milyen folyamatokat érdemes automatizálni?" />
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../assets/styles/base.css" />
-    <link rel="stylesheet" href="../assets/styles/home.css" />
     <script type="application/ld+json">
 [
   {
@@ -83,106 +55,90 @@
   }
 ]
     </script>
-  <link rel="stylesheet" href="/assets/styles/editorial-site.css" /></head>
-  <body data-theme="light">
-    <div class="site-shell">
-      <header class="topbar site-header">
-  <div class="container topbar-inner">
-    <a href="/" class="portfolio-logo">Pataki Attila Bence</a>
-    <nav class="nav" id="siteNav" aria-label="Fő navigáció">
-      <div class="nav-links">
-              <a href="/#about" data-i18n="nav.about">Rólam</a>
-              <a href="/#services" data-i18n="nav.services">Szolgáltatások</a>
-              <a href="/arazas" data-i18n="nav.pricing">Árazás</a>
-              <a href="/projektek" data-i18n="nav.projects">Projektek</a>
-              <a href="/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/kapcsolat" data-i18n="nav.contact">Kapcsolat</a>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+    <link rel="alternate icon" href="/favicon.ico?v=4">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+    <meta name="theme-color" content="#faf9f5">
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/styles/base.css">
+    <link rel="stylesheet" href="/assets/styles/pages.css">
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Ugrás a tartalomra</a>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <nav id="siteNav" aria-label="Fő navigáció"><a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas">Árak</a> <a href="/#about">Rólam</a> <a href="/blog">Blog</a></nav>
+        <div class="tools">
+          <div class="languages" role="group" aria-label="Nyelvválasztó"><a hreflang="hu" lang="hu" data-lang-url="/blog/milyen-folyamatokat-erdemes-automatizalni" href="/blog/milyen-folyamatokat-erdemes-automatizalni" aria-current="true">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/blog/business-processes-to-automate" href="/en/blog/business-processes-to-automate">EN</a></div>
+          <button type="button" class="theme-switch" id="themeToggle" aria-label="Téma váltása"></button>
+          <a class="button" href="/kapcsolat">Kapcsolat</a>
+          <button type="button" class="menu-icon" id="navToggle" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mobileNavOverlay"><span></span><span></span></button>
+        </div>
       </div>
-    </nav>
-    <div class="header-actions">
-      <div class="language-switcher" role="group" aria-label="Nyelvválasztó">
-            <button type="button" class="lang-btn is-active" data-lang-btn="hu" data-lang-url="/blog/milyen-folyamatokat-erdemes-automatizalni" aria-pressed="true">HU</button>
-            <button type="button" class="lang-btn" data-lang-btn="en" data-lang-url="/en/blog/business-processes-to-automate" aria-pressed="false">EN</button>
+    </header>
+    <dialog id="mobileNavOverlay" aria-label="Mobil navigáció">
+      <div class="wrap mobile-top"><a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <button type="button" id="mobileNavClose" class="menu-icon" aria-label="Menü bezárása" autofocus><span></span><span></span></button>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Téma váltása">
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">☼</span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">◐</span>
-      </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Navigáció megnyitása" aria-expanded="false" aria-controls="mobileNavOverlay">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-      <div class="mobile-nav-overlay site-mobile-nav" id="mobileNavOverlay" aria-hidden="true" inert>
-  <div class="mobile-nav-shell">
-    <div class="mobile-nav-header">
-      <a href="/" class="portfolio-logo">Pataki Attila Bence</a>
-      <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Menü bezárása"><span></span><span></span></button>
-    </div>
-    <nav class="mobile-nav-links" aria-label="Mobil navigáció">
-              <a href="/#about" data-i18n="nav.about">Rólam</a>
-              <a href="/#services" data-i18n="nav.services">Szolgáltatások</a>
-              <a href="/arazas" data-i18n="nav.pricing">Árazás</a>
-              <a href="/projektek" data-i18n="nav.projects">Projektek</a>
-              <a href="/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/kapcsolat" data-i18n="nav.contact">Kapcsolat</a>
-    </nav>
-    <div class="mobile-nav-footer">
-      <div class="language-switcher" role="group" aria-label="Nyelvválasztó">
-            <button type="button" class="lang-btn is-active" data-lang-btn="hu" data-lang-url="/blog/milyen-folyamatokat-erdemes-automatizalni" aria-pressed="true">HU</button>
-            <button type="button" class="lang-btn" data-lang-btn="en" data-lang-url="/en/blog/business-processes-to-automate" aria-pressed="false">EN</button>
-      </div>
-    </div>
-  </div>
-</div>
-      <main>
+      <nav class="wrap mobile-links" aria-label="Mobil navigáció"><a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas">Árak</a> <a href="/#about">Rólam</a> <a href="/blog">Blog</a> <a href="/kapcsolat">Kapcsolat</a></nav>
+      <div class="wrap mobile-end"><div class="languages" role="group" aria-label="Nyelvválasztó"><a hreflang="hu" lang="hu" data-lang-url="/blog/milyen-folyamatokat-erdemes-automatizalni" href="/blog/milyen-folyamatokat-erdemes-automatizalni" aria-current="true">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/blog/business-processes-to-automate" href="/en/blog/business-processes-to-automate">EN</a></div></div>
+    </dialog>
+    <main id="main" class="wrap guide guide-post">
         <article>
-          <section class="content-hero"><div class="container"><div class="content-hero-card"><p class="eyebrow">Automatizáció</p><h1>Milyen folyamatokat érdemes automatizálni?</h1><p class="section-text">Az automatizáció akkor hasznos, ha nem csak “technikai extra”, hanem konkrét időveszteséget, hibalehetőséget vagy követhetetlen kézi munkát csökkent.</p><div class="article-meta"><span class="meta-pill">2026. július 16.</span><span class="meta-pill">AI automatizáció</span><span class="meta-pill">Workflow</span></div></div></div></section>
-          <section class="section"><div class="container content-grid-two"><div class="content-panel article-body">
-            <p>A legjobb automatizálási ötletek általában nem látványosak, hanem nagyon hétköznapiak. Olyan ismétlődő lépésekből indulnak, amelyeket valaki minden héten újra és újra megcsinál: adatot másol, üzenetet rendszerez, leadet követ, státuszt frissít vagy információt továbbít.</p>
-            <h2>1. Leadek és beérkező érdeklődések</h2>
-            <p>Ha több csatornán érkeznek érdeklődések, könnyű elveszíteni a kontextust. Automatizáció segíthet abban, hogy az űrlapok, emailek vagy hívás utáni jegyzetek rendezettebb leadként kerüljenek tovább, például kategóriával, prioritással vagy következő lépéssel.</p>
-            <h2>2. Adminisztráció és adatmozgatás</h2>
-            <p>Ha ugyanazt az adatot több helyre kell bemásolni, az jó jelölt automatizálásra. Nem mindig kell AI: sokszor egy API-integráció vagy szabályalapú workflow is elég, hogy a rendszer kevesebb hibával és gyorsabban működjön.</p>
-            <h2>3. Ügyfélkommunikáció előkészítése</h2>
-            <p>AI akkor lehet hasznos, amikor beérkező szöveget kell összefoglalni, kategorizálni vagy emberi válaszhoz előkészíteni. A cél nem az, hogy minden kommunikáció automatikus legyen, hanem hogy az ember jobb kontextussal és gyorsabban tudjon reagálni.</p>
-            <h2>4. Jelentések és dashboardok</h2>
-            <p>Ha döntésekhez több forrásból kell adatot összeszedni, egy egyszerű dashboard vagy összesítő workflow nagy segítség lehet. A lényeg, hogy ne csak adat legyen több, hanem jobb áttekintés.</p>
-            <h2>Mit ne automatizálj elsőként?</h2>
-            <p>Nem érdemes olyan folyamatot automatizálni, amely még emberként sem tiszta. Előbb a lépéseket, felelősségeket és kivételeket kell megérteni. Az automatizáció a jó folyamatot gyorsítja, a zavaros folyamatot viszont csak gyorsabban teszi zavarossá.</p>
-            <h2>Jó első lépés</h2>
-            <ul>
-              <li>Írd össze, melyik feladat ismétlődik minden héten.</li>
-              <li>Jelöld, hol történik kézi másolás vagy státuszfrissítés.</li>
-              <li>Nézd meg, hol veszik el ügyfélinformáció vagy lead kontextus.</li>
-              <li>Válassz egy kis, mérhető folyamatot első automatizálási pilotnak.</li>
-            </ul>
-            <p>Az automatizáció akkor térül meg igazán, ha egy konkrét üzleti súrlódást vesz célba, nem pedig általános “AI kellene” érzésből indul.</p>
-          </div><aside class="content-panel highlight-box"><h2>Kapcsolódó linkek</h2><ul class="content-list"><li><a class="project-link" href="/ai-automatizacio">AI automatizáció vállalkozásoknak</a></li><li><a class="project-link" href="/projects/ai-call-handling">AI Call Handling esettanulmány</a></li><li><a class="project-link" href="/webalkalmazas-fejlesztes">Webalkalmazás fejlesztés</a></li></ul></aside></div></section>
+          <div class="guide-title">
+            <p class="eyebrow"><a href="/blog">Blog</a> &nbsp;/&nbsp; Automatizáció</p>
+            <h1>Milyen folyamatokat érdemes <em>automatizálni?</em></h1>
+            <p class="guide-lead">Ha ugyanazt az ügyféladatot három helyre másolod, már van egy jó jelölted. Így döntheted el, melyik lépéssel érdemes kezdeni.</p>
+            <time datetime="2026-07-16">2026. július 16.</time>
+          </div>
+          <div class="guide-reading">
+            <div class="guide-prose">
+              <p>A legjobb automatizálási ötletek általában nem látványosak, hanem nagyon hétköznapiak. Olyan ismétlődő lépésekből indulnak, amelyeket valaki minden héten újra és újra megcsinál: adatot másol, üzenetet rendszerez, leadet követ, státuszt frissít vagy információt továbbít.</p>
+              <h2>1. Leadek és beérkező érdeklődések</h2>
+              <p>Ha több csatornán érkeznek érdeklődések, könnyű elveszíteni a kontextust. Automatizáció segíthet abban, hogy az űrlapok, emailek vagy hívás utáni jegyzetek rendezettebb leadként kerüljenek tovább, például kategóriával, prioritással vagy következő lépéssel.</p>
+              <h2>2. Adminisztráció és adatmozgatás</h2>
+              <p>Ha ugyanazt az adatot több helyre kell bemásolni, az jó jelölt automatizálásra. Nem mindig kell AI: sokszor egy API-integráció vagy szabályalapú workflow is elég, hogy a rendszer kevesebb hibával és gyorsabban működjön.</p>
+              <h2>3. Ügyfélkommunikáció előkészítése</h2>
+              <p>AI akkor lehet hasznos, amikor beérkező szöveget kell összefoglalni, kategorizálni vagy emberi válaszhoz előkészíteni. A cél nem az, hogy minden kommunikáció automatikus legyen, hanem hogy az ember jobb kontextussal és gyorsabban tudjon reagálni.</p>
+              <h2>4. Jelentések és dashboardok</h2>
+              <p>Ha döntésekhez több forrásból kell adatot összeszedni, egy egyszerű dashboard vagy összesítő workflow nagy segítség lehet. A lényeg, hogy ne csak adat legyen több, hanem jobb áttekintés.</p>
+              <h2>Mit ne automatizálj elsőként?</h2>
+              <p>Nem érdemes olyan folyamatot automatizálni, amely még emberként sem tiszta. Előbb a lépéseket, felelősségeket és kivételeket kell megérteni. Az automatizáció a jó folyamatot gyorsítja, a zavaros folyamatot viszont csak gyorsabban teszi zavarossá.</p>
+              <h2>Jó első lépés</h2>
+              <ul>
+                <li>Írd össze, melyik feladat ismétlődik minden héten.</li>
+                <li>Jelöld, hol történik kézi másolás vagy státuszfrissítés.</li>
+                <li>Nézd meg, hol veszik el ügyfélinformáció vagy lead kontextus.</li>
+                <li>Válassz egy kis, mérhető folyamatot első automatizálási pilotnak.</li>
+              </ul>
+              <p>Az automatizáció akkor térül meg igazán, ha egy konkrét üzleti súrlódást vesz célba, nem pedig általános “AI kellene” érzésből indul.</p>
+            </div>
+            <aside class="guide-links">
+              <h2>Kapcsolódó oldalak</h2>
+              <a class="more" href="/ai-automatizacio">AI automatizáció vállalkozásoknak</a>
+              <a class="more" href="/projects/ai-call-handling">AI Call Handling esettanulmány</a>
+              <a class="more" href="/webalkalmazas-fejlesztes">Webalkalmazás fejlesztés</a>
+              <a class="more" href="/blog">Összes cikk</a>
+            </aside>
+          </div>
         </article>
       </main>
-      <footer class="footer">
-        <div class="container footer-inner footer-grid">
-          <div class="footer-brand">
-            <p data-i18n="footer.rights">© 2026 Pataki Attila Bence</p>
-            <p class="footer-note">Személyes portfólió és szolgáltatói weboldal.</p>
-          </div>
-          <nav class="footer-column" aria-label="Oldaltérkép">
-            <h2 class="footer-heading">OLDAL</h2>
-            <div class="footer-links"><a href="/">Kezdőlap</a><a href="/arazas">Árazás</a><a href="/projektek">Projektek</a><a href="/blog">Blog</a><a href="/kapcsolat">Kapcsolat</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Közösségi linkek">
-            <h2 class="footer-heading">KÖZÖSSÉG</h2>
-            <div class="footer-links"><a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Jogi oldalak">
-            <h2 class="footer-heading">JOGI</h2>
-            <div class="footer-links"><a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a><a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a><a href="/cookie-tajekoztato">Cookie tájékoztató</a><a href="/impresszum">Impresszum</a></div>
-          </nav>
-        </div>
-      </footer>
-    </div>
-    <script type="module" src="../assets/scripts/main.js"></script>
+    <footer class="end">
+      <div class="wrap end-grid">
+        <div class="end-brand"><a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a><p>Weboldalak és egyedi rendszerek</p></div>
+        <nav aria-label="Oldalak"><h2 class="eyebrow">Oldalak</h2><a href="/">Kezdőlap</a> <a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas">Árak</a> <a href="/#about">Rólam</a> <a href="/blog">Blog</a> <a href="/kapcsolat">Kapcsolat</a></nav>
+        <nav aria-label="Közösség"><h2 class="eyebrow">Közösség</h2><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a></nav>
+        <nav aria-label="Jogi"><h2 class="eyebrow">Jogi</h2><a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a> <a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a> <a href="/cookie-tajekoztato">Cookie tájékoztató</a> <a href="/impresszum">Impresszum</a></nav>
+      </div>
+      <div class="wrap end-note"><span>© 2026 Pataki Attila Bence</span><a href="#top">Vissza az elejére ↑</a></div>
+    </footer>
+    <script type="module" src="/assets/scripts/main.js"></script>
   </body>
 </html>

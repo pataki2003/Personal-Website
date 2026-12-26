@@ -3,13 +3,6 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script>
-      try {
-        const theme = localStorage.getItem("theme");
-        document.documentElement.dataset.theme =
-          theme === "dark" ? "dark" : "light";
-      } catch {}
-    </script>
     <title>Árak és ajánlatadás | Pataki Attila Bence</title>
     <meta
       name="description"
@@ -48,6 +41,7 @@
       content="https://www.pataki-dev.hu/Images/og-portfolio.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://www.pataki-dev.hu/Images/og-portfolio.jpg" />
     <meta
       name="twitter:title"
       content="Árak és ajánlatadás | Pataki Attila Bence"
@@ -56,18 +50,6 @@
       name="twitter:description"
       content="Átlátható webfejlesztési árak, fix projektajánlatok és helyben működő projektár-kalkulátor. Minden összeg forintban, áfa nélkül."
     />
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/assets/styles/base.css" />
-    <link rel="stylesheet" href="/assets/styles/portfolio.css" />
-    <link rel="stylesheet" href="/assets/styles/editorial-site.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -78,296 +60,176 @@
         "inLanguage": "hu"
       }
     </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+    <link rel="alternate icon" href="/favicon.ico?v=4">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+    <meta name="theme-color" content="#faf9f5">
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/styles/base.css">
+    <link rel="stylesheet" href="/assets/styles/quote.css">
   </head>
-  <body class="portfolio-page">
-    <a class="skip-link" href="#main">Ugrás a tartalomra</a>
-    <header class="topbar site-header">
-  <div class="container topbar-inner">
-    <a href="/" class="portfolio-logo">Pataki Attila Bence</a>
-    <nav class="nav" id="siteNav" aria-label="Fő navigáció">
-      <div class="nav-links">
-              <a href="/#about" data-i18n="nav.about">Rólam</a>
-              <a href="/#services" data-i18n="nav.services">Szolgáltatások</a>
-              <a href="/arazas" data-i18n="nav.pricing">Árazás</a>
-              <a href="/projektek" data-i18n="nav.projects">Projektek</a>
-              <a href="/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/kapcsolat" data-i18n="nav.contact">Kapcsolat</a>
+  <body id="top">
+    <a class="skip" href="#main">Ugrás a tartalomra</a>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <nav id="siteNav" aria-label="Fő navigáció"><a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas" aria-current="page">Árak</a> <a href="/#about">Rólam</a> <a href="/blog">Blog</a></nav>
+        <div class="tools">
+          <div class="languages" role="group" aria-label="Nyelvválasztó"><a hreflang="hu" lang="hu" data-lang-url="/arazas" href="/arazas" aria-current="true">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/pricing" href="/en/pricing">EN</a></div>
+          <button type="button" class="theme-switch" id="themeToggle" aria-label="Téma váltása"></button>
+          <a class="button" href="/kapcsolat">Kapcsolat</a>
+          <button type="button" class="menu-icon" id="navToggle" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mobileNavOverlay"><span></span><span></span></button>
+        </div>
       </div>
-    </nav>
-    <div class="header-actions">
-      <div class="language-switcher" role="group" aria-label="Nyelvválasztó">
-            <button type="button" class="lang-btn is-active" data-lang-btn="hu" data-lang-url="/arazas" aria-pressed="true">HU</button>
-            <button type="button" class="lang-btn" data-lang-btn="en" data-lang-url="/en/pricing" aria-pressed="false">EN</button>
+    </header>
+    <dialog id="mobileNavOverlay" aria-label="Mobil navigáció">
+      <div class="wrap mobile-top"><a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <button type="button" id="mobileNavClose" class="menu-icon" aria-label="Menü bezárása" autofocus><span></span><span></span></button>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Téma váltása">
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">☼</span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">◐</span>
-      </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Navigáció megnyitása" aria-expanded="false" aria-controls="mobileNavOverlay">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-    <div class="mobile-nav-overlay site-mobile-nav" id="mobileNavOverlay" aria-hidden="true" inert>
-  <div class="mobile-nav-shell">
-    <div class="mobile-nav-header">
-      <a href="/" class="portfolio-logo">Pataki Attila Bence</a>
-      <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Menü bezárása"><span></span><span></span></button>
-    </div>
-    <nav class="mobile-nav-links" aria-label="Mobil navigáció">
-              <a href="/#about" data-i18n="nav.about">Rólam</a>
-              <a href="/#services" data-i18n="nav.services">Szolgáltatások</a>
-              <a href="/arazas" data-i18n="nav.pricing">Árazás</a>
-              <a href="/projektek" data-i18n="nav.projects">Projektek</a>
-              <a href="/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/kapcsolat" data-i18n="nav.contact">Kapcsolat</a>
-    </nav>
-    <div class="mobile-nav-footer">
-      <div class="language-switcher" role="group" aria-label="Nyelvválasztó">
-            <button type="button" class="lang-btn is-active" data-lang-btn="hu" data-lang-url="/arazas" aria-pressed="true">HU</button>
-            <button type="button" class="lang-btn" data-lang-btn="en" data-lang-url="/en/pricing" aria-pressed="false">EN</button>
-      </div>
-    </div>
-  </div>
-</div>
+      <nav class="wrap mobile-links" aria-label="Mobil navigáció"><a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas" aria-current="page">Árak</a> <a href="/#about">Rólam</a> <a href="/blog">Blog</a> <a href="/kapcsolat">Kapcsolat</a></nav>
+      <div class="wrap mobile-end"><div class="languages" role="group" aria-label="Nyelvválasztó"><a hreflang="hu" lang="hu" data-lang-url="/arazas" href="/arazas" aria-current="true">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/pricing" href="/en/pricing">EN</a></div></div>
+    </dialog>
+    <main id="main" class="quote wrap">
+      <div class="quote-grid">
+        <section id="calculator" aria-labelledby="calculatorHeading">
+          <div class="quote-intro">
+            <p class="eyebrow">Árkalkulátor</p>
+            <h1 id="calculatorHeading">Mennyibe kerülhet?</h1>
+            <p>Válaszd ki, mit szeretnél. Az ár a pontos feladattól függ, a kalkulátor segít felmérni a várható költséget.</p>
+          </div>
+          <div class="quote-calculator">
+            <div>
+              <label for="pricingCategory">Mire van szükséged?</label>
+              <select id="pricingCategory" aria-controls="pricingTask pricingResult"></select>
+            </div>
+            <div>
+              <label for="pricingTask">Melyik feladat illik a tervedhez?</label>
+              <select id="pricingTask" aria-controls="pricingResult" disabled></select>
+            </div>
+            <div id="pricingResult" class="quote-result" role="status" aria-live="polite" aria-atomic="true"></div>
+            <p class="quote-note">A választásaid csak a kalkulátorban maradnak.</p>
+          </div>
+          <noscript><p>A kalkulátorhoz engedélyezd a JavaScriptet. Az árakról lejjebb is olvashatsz.</p></noscript>
+        </section>
 
-    <main id="main">
-      <section class="portfolio-section pricing-hero">
-        <div class="container pricing-hero-layout">
-          <p class="kicker">ÁRAZÁS / 2026</p>
-          <h1>Árak és ajánlatadás<span class="hero-dot">.</span></h1>
-          <p class="pricing-lead">
-            Válassz egy gyakori feladatot a várható egyszeri díjhoz, vagy írd le
-            rögtön a projekted. Az első beszélgetés díjmentes.
-          </p>
-          <div class="pricing-actions">
-            <a class="text-link" href="#calculator"
-              >Megnézem a várható árat ↗</a
-            >
-            <a class="text-link" href="/kapcsolat">Leírom a projektem ↗</a>
+        <section id="contact" aria-labelledby="quoteHeading">
+          <div class="quote-intro">
+            <p class="eyebrow">Kapcsolat</p>
+            <h2 id="quoteHeading">Min dolgozzunk?</h2>
+            <p>Pár mondat is elég az induláshoz. Általában 24–48 órán belül válaszolok. Az első beszélgetés díjmentes.</p>
           </div>
-        </div>
-      </section>
-      <section class="portfolio-section editorial-section" id="calculator">
-        <div class="container">
-          <div class="editorial-heading">
-            <span class="section-index">01 / Várható projektár</span>
-            <h2>Várható projektár</h2>
-            <p>
-              Két lépésben kapsz tájékoztató összeget. A választás helyben
-              marad, és semmilyen adatot nem küld az űrlapnak.
-            </p>
-          </div>
-          <div class="pricing-calculator">
-            <div class="calculator-choices">
-              <div class="form-row">
-                <label for="pricingCategory">Mire van szükséged?</label
-                ><select
-                  id="pricingCategory"
-                  aria-controls="pricingTask pricingResult"
-                >
-                  <option value="">Válassz területet</option>
-                </select>
+          <form id="contactForm" class="quote-form" method="post" action="/api/contact" novalidate>
+            <div class="quote-row">
+              <div>
+                <label for="name">Név</label>
+                <input id="name" name="name" autocomplete="name" placeholder="Neved" required />
               </div>
-              <div class="form-row">
-                <label for="pricingTask">Melyik írja le a feladatot?</label
-                ><select
-                  id="pricingTask"
-                  aria-controls="pricingResult"
-                  disabled
-                >
-                  <option value="">Válassz területet</option>
-                </select>
+              <div>
+                <label for="email">E-mail-cím</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="nev@ceg.hu" required />
               </div>
             </div>
-            <div
-              class="calculator-result"
-              id="pricingResult"
-              role="status"
-              aria-live="polite"
-            ></div>
-          </div>
-          <noscript
-            ><p class="price-note">
-              A kalkulátor JavaScriptet igényel; az árak és az ajánlatadás
-              feltételei alább JavaScript nélkül is olvashatók.
-            </p></noscript
-          >
-          <p class="price-note">Minden összeg forintban, áfa nélkül értendő.</p>
-          <a class="text-link pricing-contact-link" href="/kapcsolat"
-            >Leírom a projektem ↗</a
-          >
-        </div>
-      </section>
-      <section class="portfolio-section editorial-section">
-        <div class="container pricing-qa">
-          <h2>Mikor fizetek óradíjat?</h2>
-          <p>
-            Kisebb módosítás és hibajavítás 15 000 Ft/óra. Önálló kisebb
-            megbízás minimumdíja 30 000 Ft. Ha a hibakeresés ideje bizonytalan,
-            előre egyeztetett órakerettel indulunk.
-          </p>
-        </div>
-      </section>
-      <section class="portfolio-section editorial-section">
-        <div class="container pricing-qa">
-          <h2>Mikor kapok fix árat?</h2>
-          <p>
-            Weboldalra, magazinra, automatizációra és CRM-re a feladat
-            megismerése után írásos ajánlat készül. Ebben szerepelnek az
-            átadáskor működő funkciók, az ügyféltől szükséges anyagok, a
-            módosítási körök és a fizetési ütemezés. Ha közben bővül a feladat,
-            a többletmunkát előre egyeztetjük.
-          </p>
-        </div>
-      </section>
-      <section class="portfolio-section editorial-section">
-        <div class="container pricing-qa">
-          <h2>Mikor kerül pénzbe a felmérés?</h2>
-          <p>
-            Az első beszélgetés díjmentes. Ha az ajánlathoz hozzáféréseket,
-            adatokat vagy meglévő folyamatokat kell részletesen átnézni, külön
-            megállapodással 79 000 Ft-os felmérés kérhető. Ennek eredménye
-            használható terv és tételes ajánlat. A fejlesztési díjba történő
-            beszámítást az adott ajánlat rögzíti.
-          </p>
-        </div>
-      </section>
-      <section class="portfolio-section editorial-section">
-        <div class="container pricing-qa">
-          <h2>Mi történik az átadás után?</h2>
-          <p>
-            Eseti segítséget óradíjban adok, vagy választható például 39 000
-            Ft/hó gondozás felügyelettel, mentésellenőrzéssel és havi egy óra
-            segítséggel. Tárhelyről, licencekről és új fejlesztésről külön
-            állapodunk meg.
-          </p>
-        </div>
-      </section>
-      <section
-        class="portfolio-section editorial-section pricing-example-section"
-      >
-        <div class="container pricing-qa">
-          <h2>Egy példa az ajánlatra</h2>
-          <p>
-            A meglévő CMS és tartalom megtartásával egy magazin címlapjának,
-            cikkoldalának, archívumának és navigációjának megújítása például 690
-            000 Ft lehet. Ez szemléltető példa, nem automatikus ár. Minden
-            összeg forintban, áfa nélkül értendő.
-          </p>
-        </div>
-      </section>
-      <section class="portfolio-section editorial-section">
-        <div class="container pricing-qa">
-          <h2>Beszéljünk a feladatról</h2>
-          <div>
-            <p>
-              Írd le röviden, mit szeretnél megoldani, vagy foglalj időpontot
-              egy díjmentes első egyeztetésre.
-            </p>
-            <div class="pricing-actions">
-              <a class="text-link" href="/kapcsolat">Leírom a projektem ↗</a
-              ><a class="text-link" href="/kapcsolat#booking"
-                >Időpontfoglalás ↗</a
-              >
+            <div>
+              <label for="message">Miben segítsek?</label>
+              <textarea id="message" name="message" rows="4" placeholder="Mit szeretnél elérni a weboldallal vagy a rendszerrel?" required></textarea>
             </div>
-          </div>
+            <details class="quote-details">
+              <summary>Cégnév és projekttípus <span data-current-project>Konzultáció</span></summary>
+              <div class="quote-row">
+                <div>
+                  <label for="company">Cégnév (opcionális)</label>
+                  <input id="company" name="company" autocomplete="organization" placeholder="Céged neve" />
+                </div>
+                <div>
+                  <label for="projectType">Projekt típusa</label>
+                  <select id="projectType" name="projectType" required>
+                    <option value="Consultation" selected>Konzultáció</option>
+                    <option value="Website">Weboldal</option>
+                    <option value="Web App">Webalkalmazás</option>
+                    <option value="Automation">Automatizáció</option>
+                    <option value="Other">Egyéb</option>
+                  </select>
+                </div>
+              </div>
+            </details>
+            <div class="quote-actions">
+              <button type="submit" class="button" id="contactSubmitBtn">Üzenet küldése</button>
+              <a class="more" href="https://calendly.com/pataky02/intro-call" data-booking-link target="_blank" rel="noopener noreferrer">Inkább időpontot foglalok</a>
+            </div>
+            <p id="formStatus" role="status" aria-live="polite"></p>
+            <a class="quote-privacy" href="/adatkezelesi-tajekoztato" hreflang="hu">Adatkezelési tájékoztató</a>
+          </form>
+          <noscript><p>Az űrlaphoz engedélyezd a JavaScriptet, vagy írj e-mailt. <a href="mailto:patakiattila987@gmail.com">patakiattila987@gmail.com</a></p></noscript>
+        </section>
+      </div>
+
+      <section id="faq" class="quote-faq" aria-labelledby="faqHeading">
+        <div>
+          <p class="eyebrow">Díjak és feltételek</p>
+          <h2 id="faqHeading">Gyakori kérdések</h2>
+          <p class="quote-example">A meglévő CMS és tartalom megtartásával egy magazin címlapjának, cikkoldalának, archívumának és navigációjának megújítása például 690 000 Ft lehet. Ez szemléltető példa, nem automatikus ár. Minden összeg forintban, áfa nélkül értendő.</p>
+          <a class="more" href="#contactForm">Személyre szabott ajánlatot kérek</a>
         </div>
-      </section>
-      <section class="portfolio-section editorial-section faq-section" id="faq">
-        <div class="container">
-          <div class="editorial-heading">
-            <span class="section-index">FAQ</span><h2>Gyakori kérdések</h2>
-          </div>
-          <div class="faq-grid">
-            <article class="faq-item">
-              <h3>Mennyibe kerül egy weboldal?</h3>
-              <p>Kisebb módosításokat 15 000 Ft/órás díjjal vállalok, önálló kisebb megbízásnál 30 000 Ft-os minimumdíjjal. Új weboldalra a pontos scope alapján fix projektárat adok.</p>
-            </article>
-            <article class="faq-item">
-              <h3>Mi történik, ha közben változik a feladat?</h3>
+        <div>
+            <details>
+              <summary>Mennyibe kerül egy weboldal?</summary>
+              <p>Egy céges weboldalra a feladat pontosítása után adok fix árat. A fenti kalkulátorban kiválaszthatod az oldaltípust, és rögtön látod a becsült díjat.</p>
+            </details>
+            <details>
+              <summary>Mikor fizetek óradíjat?</summary>
+              <p>Kisebb módosítás és hibajavítás 15 000 Ft/óra. Önálló kisebb megbízás minimumdíja 30 000 Ft. Ha a hibakeresés ideje bizonytalan, előre egyeztetett órakerettel indulunk.</p>
+            </details>
+            <details>
+              <summary>Mikor kapok fix árat?</summary>
+              <p>Weboldalra, magazinra, automatizációra és CRM-re a feladat megismerése után írásos ajánlat készül. Ebben szerepelnek az átadáskor működő funkciók, az ügyféltől szükséges anyagok, a módosítási körök és a fizetési ütemezés. Ha közben bővül a feladat, a többletmunkát előre egyeztetjük.</p>
+            </details>
+            <details>
+              <summary>Kell fizetni az első beszélgetésért?</summary>
+              <p>Az első beszélgetés díjmentes. Ha az ajánlathoz hozzáféréseket, adatokat vagy meglévő folyamatokat kell részletesen átnézni, külön megállapodással 79 000 Ft-os felmérés kérhető. Ennek eredménye használható terv és tételes ajánlat. A fejlesztési díjba történő beszámítást az adott ajánlat rögzíti.</p>
+            </details>
+            <details>
+              <summary>Mi történik, ha közben változik a feladat?</summary>
               <p>Az eredeti ajánlatban nem szereplő új funkciókat vagy jelentősen kibővülő munkát megvalósítás előtt külön egyeztetjük. Így nincs meglepetésszerű pluszköltség.</p>
-            </article>
-            <article class="faq-item">
-              <h3>Kell fizetni az első beszélgetésért?</h3>
-              <p>Nem. Az első egyeztetés díjmentes. A 79 000 Ft-os részletes felmérés akkor indokolt, ha a pontos ajánlathoz egy meglévő rendszert, adatot vagy folyamatot részletesen át kell vizsgálni.</p>
-            </article>
-            <article class="faq-item">
-              <h3>Hogyan történik a fizetés?</h3>
+            </details>
+            <details>
+              <summary>Hogyan történik a fizetés?</summary>
               <p>Kisebb óradíjas munkánál a ténylegesen elvégzett munka alapján. Fix projektárnál előre egyeztetett mérföldkövekhez kötött részletekben. A konkrét ütemezést minden esetben az ajánlat rögzíti.</p>
-            </article>
-            <article class="faq-item">
-              <h3>Mennyi idő egy projekt?</h3>
-              <p>Egy egyszerűbb weboldal néhány hét alatt elkészülhet, egy összetettebb webalkalmazás vagy CRM ennél hosszabb lehet. A konkrét határidő a scope tisztázása után kerül az ajánlatba.</p>
-            </article>
-            <article class="faq-item">
-              <h3>Mi van akkor, ha még nem tudom pontosan, mire van szükségem?</h3>
+            </details>
+            <details>
+              <summary>Mennyi idő egy projekt?</summary>
+              <p>Egy egyszerűbb weboldal néhány hét alatt elkészülhet, egy összetettebb webalkalmazás vagy CRM ennél hosszabb lehet. A konkrét határidő a feladat pontosítása után kerül az ajánlatba.</p>
+            </details>
+            <details>
+              <summary>Mi van akkor, ha még nem tudom pontosan, mire van szükségem?</summary>
               <p>Ez nem probléma. Az első egyeztetés célja éppen az, hogy kiderüljön, milyen megoldás szükséges, és mi az, amit felesleges lenne megépíteni.</p>
-            </article>
-            <article class="faq-item">
-              <h3>Dolgozol meglévő rendszer továbbfejlesztésén is?</h3>
+            </details>
+            <details>
+              <summary>Dolgozol meglévő rendszer továbbfejlesztésén is?</summary>
               <p>Igen, ha technikailag és üzletileg is érdemes megtartani az alapot. Ilyen esetben először át kell nézni a jelenlegi rendszert és a korlátait.</p>
-            </article>
-            <article class="faq-item">
-              <h3>Mi történik az átadás után?</h3>
-              <p>Igény esetén óradíjas segítséget vagy külön havi gondozást lehet egyeztetni. Az új fejlesztések, licencek és külső szolgáltatások díja külön tétel.</p>
-            </article>
-          </div>
-          <p class="faq-cta"><a class="text-link" href="/kapcsolat">Nem találtad a választ? Írd meg a projektedet. ↗</a></p>
+            </details>
+            <details>
+              <summary>Mi történik az átadás után?</summary>
+              <p>Eseti segítséget óradíjban adok, vagy választható például 39 000 Ft/hó gondozás felügyelettel, mentésellenőrzéssel és havi egy óra segítséggel. Tárhelyről, licencekről és új fejlesztésről külön állapodunk meg.</p>
+            </details>
         </div>
       </section>
     </main>
-    <footer class="footer editorial-footer">
-      <div class="container footer-inner footer-grid">
-        <div class="footer-brand">
-          <p>© 2026 Pataki Attila Bence</p>
-          <p class="footer-note">
-            Személyes portfólió és szolgáltatói weboldal.
-          </p>
-        </div>
-        <nav class="footer-column" aria-label="OLDAL">
-          <h2 class="footer-heading">OLDAL</h2>
-          <div class="footer-links">
-            <a href="/">Kezdőlap</a><a href="/arazas">Árazás</a
-            ><a href="/projektek">Projektek</a><a href="/blog">Blog</a
-            ><a href="/kapcsolat">Kapcsolat</a>
-          </div>
-        </nav>
-        <nav class="footer-column" aria-label="KÖZÖSSÉG">
-          <h2 class="footer-heading">KÖZÖSSÉG</h2>
-          <div class="footer-links">
-            <a
-              href="https://www.facebook.com/benceattila.pataki"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Facebook</a
-            ><a
-              href="https://github.com/pataki2003"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub</a
-            ><a
-              href="https://www.instagram.com/pataky.jpg"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Instagram</a
-            >
-          </div>
-        </nav>
-        <nav class="footer-column" aria-label="JOGI">
-          <h2 class="footer-heading">JOGI</h2>
-          <div class="footer-links">
-            <a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a
-            ><a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a
-            ><a href="/cookie-tajekoztato">Cookie tájékoztató</a
-            ><a href="/impresszum">Impresszum</a>
-          </div>
-        </nav>
+    <footer class="end">
+      <div class="wrap end-grid">
+        <div class="end-brand"><a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a><p>Weboldalak és egyedi rendszerek</p></div>
+        <nav aria-label="Oldalak"><h2 class="eyebrow">Oldalak</h2><a href="/">Kezdőlap</a> <a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas" aria-current="page">Árak</a> <a href="/#about">Rólam</a> <a href="/blog">Blog</a> <a href="/kapcsolat">Kapcsolat</a></nav>
+        <nav aria-label="Közösség"><h2 class="eyebrow">Közösség</h2><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a></nav>
+        <nav aria-label="Jogi"><h2 class="eyebrow">Jogi</h2><a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a> <a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a> <a href="/cookie-tajekoztato">Cookie tájékoztató</a> <a href="/impresszum">Impresszum</a></nav>
       </div>
+      <div class="wrap end-note"><span>© 2026 Pataki Attila Bence</span><a href="#top">Vissza az elejére ↑</a></div>
     </footer>
     <script type="module" src="/assets/scripts/main.js"></script>
-
     <script type="module" src="/assets/scripts/pricing-calculator.js"></script>
   </body>
 </html>

@@ -1,27 +1,8 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      (() => {
-        const root = document.documentElement;
-        try {
-          const savedTheme = localStorage.getItem("theme");
-          const theme =
-            savedTheme === "light" || savedTheme === "dark"
-              ? savedTheme
-              : window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          root.setAttribute("data-theme", theme);
-          root.style.colorScheme = theme;
-        } catch {
-          root.setAttribute("data-theme", "dark");
-          root.style.colorScheme = "dark";
-        }
-      })();
-    </script>
     <title>AI Call Handling System | AI automatizáció koncepció</title>
     <meta name="description" content="Automatizációs esettanulmány egy AI híváskezelő workflow-ról, amely segíti a kisvállalkozásokat a nem fogadott hívások és leadek követésében." />
     <meta name="author" content="Pataki Attila Bence" />
@@ -30,7 +11,6 @@
     <link rel="alternate" hreflang="en" href="https://www.pataki-dev.hu/en/projects/ai-call-handling" />
     <link rel="alternate" hreflang="x-default" href="https://www.pataki-dev.hu/projects/ai-call-handling" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#08111f" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pataki Dev" />
     <meta property="og:title" content="AI Call Handling System | AI automatizáció koncepció" />
@@ -48,14 +28,6 @@
     <meta name="twitter:description" content="Automatizációs esettanulmány egy AI híváskezelő workflow-ról, amely segíti a kisvállalkozásokat a nem fogadott hívások és leadek követésében." />
     <meta name="twitter:image" content="https://www.pataki-dev.hu/Images/og-pataki-dev.jpg" />
     <meta name="twitter:image:alt" content="AI Call Handling System | AI automatizáció koncepció" />
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../assets/styles/base.css" />
-    <link rel="stylesheet" href="../assets/styles/project-detail.css" />
     <script type="application/ld+json">
 [
   {
@@ -102,125 +74,82 @@
   }
 ]
     </script>
-  <link rel="stylesheet" href="/assets/styles/editorial-site.css" /></head>
-  <body data-theme="dark">
-                <header class="topbar site-header">
-  <div class="container topbar-inner">
-    <a href="/" class="portfolio-logo">Pataki Attila Bence</a>
-    <nav class="nav" id="siteNav" aria-label="Fő navigáció">
-      <div class="nav-links">
-              <a href="/#about" data-i18n="nav.about">Rólam</a>
-              <a href="/#services" data-i18n="nav.services">Szolgáltatások</a>
-              <a href="/arazas" data-i18n="nav.pricing">Árazás</a>
-              <a href="/projektek" data-i18n="nav.projects">Projektek</a>
-              <a href="/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/kapcsolat" data-i18n="nav.contact">Kapcsolat</a>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+    <link rel="alternate icon" href="/favicon.ico?v=4">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+    <meta name="theme-color" content="#faf9f5">
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/styles/base.css">
+    <link rel="stylesheet" href="/assets/styles/work.css">
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Ugrás a tartalomra</a>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <nav id="siteNav" aria-label="Fő navigáció"><a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas">Árak</a> <a href="/#about">Rólam</a> <a href="/blog">Blog</a></nav>
+        <div class="tools">
+          <div class="languages" role="group" aria-label="Nyelvválasztó"><a hreflang="hu" lang="hu" data-lang-url="/projects/ai-call-handling" href="/projects/ai-call-handling" aria-current="true">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/projects/ai-call-handling" href="/en/projects/ai-call-handling">EN</a></div>
+          <button type="button" class="theme-switch" id="themeToggle" aria-label="Téma váltása"></button>
+          <a class="button" href="/kapcsolat">Kapcsolat</a>
+          <button type="button" class="menu-icon" id="navToggle" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mobileNavOverlay"><span></span><span></span></button>
+        </div>
       </div>
-    </nav>
-    <div class="header-actions">
-      <div class="language-switcher" role="group" aria-label="Nyelvválasztó">
-            <button type="button" class="lang-btn is-active" data-lang-btn="hu" data-lang-url="/projects/ai-call-handling" aria-pressed="true">HU</button>
-            <button type="button" class="lang-btn" data-lang-btn="en" data-lang-url="/en/projects/ai-call-handling" aria-pressed="false">EN</button>
+    </header>
+    <dialog id="mobileNavOverlay" aria-label="Mobil navigáció">
+      <div class="wrap mobile-top"><a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <button type="button" id="mobileNavClose" class="menu-icon" aria-label="Menü bezárása" autofocus><span></span><span></span></button>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Téma váltása">
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">☼</span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">◐</span>
-      </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Navigáció megnyitása" aria-expanded="false" aria-controls="mobileNavOverlay">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-    <div class="mobile-nav-overlay site-mobile-nav" id="mobileNavOverlay" aria-hidden="true" inert>
-  <div class="mobile-nav-shell">
-    <div class="mobile-nav-header">
-      <a href="/" class="portfolio-logo">Pataki Attila Bence</a>
-      <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Menü bezárása"><span></span><span></span></button>
-    </div>
-    <nav class="mobile-nav-links" aria-label="Mobil navigáció">
-              <a href="/#about" data-i18n="nav.about">Rólam</a>
-              <a href="/#services" data-i18n="nav.services">Szolgáltatások</a>
-              <a href="/arazas" data-i18n="nav.pricing">Árazás</a>
-              <a href="/projektek" data-i18n="nav.projects">Projektek</a>
-              <a href="/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/kapcsolat" data-i18n="nav.contact">Kapcsolat</a>
-    </nav>
-    <div class="mobile-nav-footer">
-      <div class="language-switcher" role="group" aria-label="Nyelvválasztó">
-            <button type="button" class="lang-btn is-active" data-lang-btn="hu" data-lang-url="/projects/ai-call-handling" aria-pressed="true">HU</button>
-            <button type="button" class="lang-btn" data-lang-btn="en" data-lang-url="/en/projects/ai-call-handling" aria-pressed="false">EN</button>
+      <nav class="wrap mobile-links" aria-label="Mobil navigáció"><a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas">Árak</a> <a href="/#about">Rólam</a> <a href="/blog">Blog</a> <a href="/kapcsolat">Kapcsolat</a></nav>
+      <div class="wrap mobile-end"><div class="languages" role="group" aria-label="Nyelvválasztó"><a hreflang="hu" lang="hu" data-lang-url="/projects/ai-call-handling" href="/projects/ai-call-handling" aria-current="true">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/projects/ai-call-handling" href="/en/projects/ai-call-handling">EN</a></div></div>
+    </dialog>
+    <main class="work wrap" id="main">
+      <a class="work-back" href="/projektek">Összes munka</a>
+      <div class="work-heading work-heading--ai-call-handling">
+        <div>
+          <h1>AI Call Handling</h1>
+          <p class="eyebrow">Koncepció &nbsp; / &nbsp; Automatizáció</p>
+        </div>
+        <p>Mi történik egy nem fogadott hívás után? Egy olyan folyamatot terveztem kisvállalkozásoknak, amelyből rögtön kiderül, kit és milyen ügyben kell visszahívni.</p>
       </div>
-    </div>
-  </div>
-</div>
-    <main>
-      <section class="project-hero">
-        <div class="container">
-          <div class="hero-card">
-            <p class="eyebrow" data-i18n="project.ai.eyebrow">Koncepció projekt</p>
-            <h1 class="hero-title" data-i18n="project.ai.title">AI Call Handling System</h1>
-            <p class="hero-description" data-i18n="project.ai.description">Egy gyakorlatias automatizációs koncepció, amely a nem fogadott ügyfélhívásokat rögzíti, strukturálja a beérkező igényeket, és gyorsabb utánkövetést tesz lehetővé kisvállalkozásoknak.</p>
-            <div class="hero-meta">
-              <span class="meta-pill" data-i18n="project.ai.meta1">Állapot: Koncepció</span>
-              <span class="meta-pill" data-i18n="project.ai.meta2">Fókusz: Automatizáció</span>
-              <span class="meta-pill" data-i18n="project.ai.meta3">Típus: Üzleti workflow tervezés</span>
-            </div>
-          </div>
+      <section class="work-note">
+        <h2>Mi hiányzik a híváslistából?</h2>
+        <div>
+          <p>Csúcsidőben a vállalkozó gyakran csak később ér rá visszahívni az ügyfelet. A telefonszámból viszont nem derül ki, hogy ajánlatot kértek, vagy egy korábbi megrendelésről érdeklődtek.</p>
         </div>
       </section>
-      <section class="section">
-        <div class="container content-grid">
-          <div class="main-column">
-            <article class="panel"><h2 data-i18n="project.ai.problemTitle">Milyen problémát old meg</h2><p data-i18n="project.ai.problemText1">A kisvállalkozások gyakran mulasztanak bejövő hívásokat csúcsidőben vagy munkaidőn kívül. Ez lassabb reakcióidőhöz, elveszett lehetőségekhez és kaotikus manuális utánkövetéshez vezet.</p><p data-i18n="project.ai.problemText2">Sok esetben az ügyfél szándéka nem kerül tisztán rögzítésre, így mire a vállalkozás visszahív, a beszélgetés szinte a nulláról indul újra.</p></article>
-            <article class="panel"><h2 data-i18n="project.ai.whyTitle">Miért építettem</h2><p data-i18n="project.ai.whyText1">Ezt a koncepciót azért raktam össze, mert a nem fogadott hívások a kisvállalkozásoknál valós bevételkiesést jelentenek, mégis sok automatizációs ötlet túl elméleti marad.</p><p data-i18n="project.ai.whyText2">Olyan megközelítést akartam végiggondolni, ahol az AI nem dísz, hanem egy praktikus workflow-réteg: kevesebb kézi súrlódás, jobb kontextus és gyorsabb utánkövetés a valódi cél.</p></article>
-            <article class="panel highlight-box"><h2 data-i18n="project.ai.solutionTitle">A megoldás</h2><p data-i18n="project.ai.solutionText1">Egy olyan workflow-koncepciót terveztem, amely a nem fogadott hívásokat nem elveszett lehetőségként, hanem strukturált leadként kezeli. A rendszer rögzíti az eseményt, összegyűjti a kérés kontextusát, majd egy használhatóbb utánkövetési folyamatba tereli.</p><p data-i18n="project.ai.solutionText2">A cél nem csak a gyorsabb válasz, hanem a jobb kontextussal és kevesebb manuális súrlódással történő reagálás.</p></article>
-            <article class="panel"><h2 data-i18n="project.ai.featuresTitle">Fő funkciók</h2><ul class="feature-list"><li data-i18n="project.ai.feature1">Nem fogadott hívások rögzítési logikája</li><li data-i18n="project.ai.feature2">Strukturált ügyféligény-gyűjtés</li><li data-i18n="project.ai.feature3">Utánkövetési routing workflow</li><li data-i18n="project.ai.feature4">Tisztább átadás a vállalkozás válaszához</li><li data-i18n="project.ai.feature5">Skálázható automatizációs irány a jövőre</li></ul></article>
-            <article class="panel"><h2 data-i18n="project.ai.challengesTitle">Kihívások és gondolkodás</h2><p data-i18n="project.ai.challengesText1">Az egyik fő tervezési kérdés az volt, hogyan maradjon a rendszer hasznos anélkül, hogy túl nehézkessé válna. Ha túl sok információt kér, az emberek lemorzsolódnak. Ha túl keveset, az utánkövetés gyenge lesz.</p><p data-i18n="project.ai.challengesText2">Ez az egyensúly az egyszerűség és a használható kontextus között lett a projekt fő tervezési feszültsége.</p></article>
-            <article class="panel"><h2 data-i18n="project.ai.outcomeTitle">Eredmény</h2><p data-i18n="project.ai.outcomeText1">Ez a projekt erősítette az automatizációs tervezésről, üzleti problémamegoldásról és arról alkotott gondolkodásomat, hogyan csökkenthetik a digitális rendszerek az operatív súrlódást ahelyett, hogy újabb káoszréteget adnának hozzá.</p><p data-i18n="project.ai.outcomeText2">Különösen hasznos volt abban, hogy tisztábban lássam, mikor ad valódi értéket egy AI-réteg, és mikor kell inkább egyszerű, jól tervezett folyamatlogikára támaszkodni.</p></article>
-          </div>
-          <aside class="side-column">
-            <article class="panel"><h2 data-i18n="project.ai.roleTitle">Szerepem</h2><ul class="role-list"><li data-i18n="project.ai.role1">Workflow-koncepció tervezés</li><li data-i18n="project.ai.role2">Problémaelemzés</li><li data-i18n="project.ai.role3">Rendszerstruktúra-gondolkodás</li><li data-i18n="project.ai.role4">Felhasználói út irányának kialakítása</li><li data-i18n="project.ai.role5">Automatizációs logika tervezése</li></ul></article>
-            <article class="panel"><h2 data-i18n="project.ai.stackTitle">Tech stack</h2><ul class="stack-badges" role="list"><li class="meta-pill" data-i18n="project.ai.stack1">Workflow tervezés</li><li class="meta-pill" data-i18n="project.ai.stack2">Automatizációs gondolkodás</li><li class="meta-pill" data-i18n="project.ai.stack3">UX logika</li><li class="meta-pill" data-i18n="project.ai.stack4">API-orientált tervezés</li></ul></article>
-            <article class="panel links"><h2 data-i18n="project.linksTitle">Linkek</h2><ul class="link-list"><li><a href="/projektek" data-i18n="project.links.projects">Vissza a portfólió projektekhez</a></li><li><a href="/kapcsolat" data-i18n="project.links.contact">Kapcsolat szekció</a></li></ul></article>
-          </aside>
+      <section class="work-note">
+        <h2>A tervezett folyamat</h2>
+        <div>
+          <p>A rendszer rögzítené a nem fogadott hívást és bekérné a kérés lényegét. Az AI rövid összefoglalót készítene, majd egy egyszerű szabály a megfelelő munkatárshoz rendelné a visszahívást.</p>
         </div>
       </section>
-
-      <section class="section project-cta-section">
-        <div class="container">
-          <div class="panel project-cta">
-            <h2 data-i18n="project.cta.title">Hasonló rendszert építenél?</h2>
-            <p data-i18n="project.cta.text">Ha weboldalra, webalkalmazásra, automatizációs workflow-ra vagy API integrációra van szükséged egy valós üzleti probléma megoldásához, küldd el a projekt kontextusát, és segítek tisztázni a következő lépést.</p>
-            <div class="project-cta-actions">
-              <a href="/kapcsolat" class="btn btn-primary" data-i18n="project.cta.primary">Projekt indítása</a>
-              <a href="/projektek" class="btn btn-secondary" data-i18n="project.cta.secondary">Vissza a projektekhez</a>
-            </div>
-          </div>
+      <section class="work-note">
+        <h2>Mennyit kérdezzünk?</h2>
+        <div>
+          <p>A tervezésnél azt vizsgáltam, mely adatok nélkülözhetetlenek a visszahíváshoz. A részleteket a munkatárs a beszélgetés alatt is tisztázhatja. A projekt jelenleg koncepció.</p>
         </div>
+      </section>
+      <section class="work-book">
+        <h2>Min dolgozzunk együtt?</h2>
+        <a class="button" href="/kapcsolat">Beszéljünk a projektről</a>
       </section>
     </main>
-      <footer class="footer">
-        <div class="container footer-inner footer-grid">
-          <div class="footer-brand">
-            <p data-i18n="footer.rights">© 2026 Pataki Attila Bence</p>
-            <p class="footer-note">Személyes portfólió és szolgáltatói weboldal.</p>
-          </div>
-          <nav class="footer-column" aria-label="Oldaltérkép">
-            <h2 class="footer-heading">OLDAL</h2>
-            <div class="footer-links"><a href="/">Kezdőlap</a><a href="/arazas">Árazás</a><a href="/projektek">Projektek</a><a href="/blog">Blog</a><a href="/kapcsolat">Kapcsolat</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Közösségi linkek">
-            <h2 class="footer-heading">KÖZÖSSÉG</h2>
-            <div class="footer-links"><a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Jogi oldalak">
-            <h2 class="footer-heading">JOGI</h2>
-            <div class="footer-links"><a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a><a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a><a href="/cookie-tajekoztato">Cookie tájékoztató</a><a href="/impresszum">Impresszum</a></div>
-          </nav>
-        </div>
-      </footer>
-    <script type="module" src="../assets/scripts/project-page.js"></script>
+    <footer class="end">
+      <div class="wrap end-grid">
+        <div class="end-brand"><a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a><p>Weboldalak és egyedi rendszerek</p></div>
+        <nav aria-label="Oldalak"><h2 class="eyebrow">Oldalak</h2><a href="/">Kezdőlap</a> <a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas">Árak</a> <a href="/#about">Rólam</a> <a href="/blog">Blog</a> <a href="/kapcsolat">Kapcsolat</a></nav>
+        <nav aria-label="Közösség"><h2 class="eyebrow">Közösség</h2><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a></nav>
+        <nav aria-label="Jogi"><h2 class="eyebrow">Jogi</h2><a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a> <a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a> <a href="/cookie-tajekoztato">Cookie tájékoztató</a> <a href="/impresszum">Impresszum</a></nav>
+      </div>
+      <div class="wrap end-note"><span>© 2026 Pataki Attila Bence</span><a href="#top">Vissza az elejére ↑</a></div>
+    </footer>
+    <script type="module" src="/assets/scripts/main.js"></script>
   </body>
 </html>

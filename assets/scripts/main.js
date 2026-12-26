@@ -12,10 +12,9 @@ theme.setLabelResolver((currentTheme) =>
   i18n.t(currentTheme === "dark" ? "theme.switchToLight" : "theme.switchToDark")
 );
 
-const mobileNav = initMobileNav({
+initMobileNav({
   getToggleLabel: (isOpen) => i18n.t(isOpen ? "nav.close" : "nav.open")
 });
-document.addEventListener("app:languagechange", () => mobileNav?.syncToggleLabel());
 
 initBookingLinks();
 initContactForm({ t: i18n.t });

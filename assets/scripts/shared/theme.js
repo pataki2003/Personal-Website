@@ -1,51 +1,20 @@
-const THEME_KEY = "theme";
-
 export function initTheme() {
   const root = document.documentElement;
-  const body = document.body;
-  const themeToggle = document.getElementById("themeToggle");
-  let labelResolver = null;
+  const toggle = document.getElementById("themeToggle");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  let label = null;
+  const getTheme = () => root.dataset.theme === "dark" ? "dark" : "light";
 
-  function getPreferredTheme() {
-    const savedTheme = localStorage.getItem(THEME_KEY);
-    if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
-    if (body.classList.contains("portfolio-page")) return "light";
-    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  function refresh() {
+    const theme = getTheme();
+    if (label && toggle) toggle.setAttribute("aria-label", label(theme));
+    if (themeColor) themeColor.content = theme === "dark" ? "#191817" : "#faf9f5";
   }
 
-  function updateThemeLabel() {
-    if (!themeToggle) return;
-    const currentTheme = root.getAttribute("data-theme") || "dark";
-    const fallbackLabel =
-      currentTheme === "dark" ? "Switch to light theme" : "Switch to dark theme";
-    themeToggle.setAttribute(
-      "aria-label",
-      typeof labelResolver === "function" ? labelResolver(currentTheme) : fallbackLabel
-    );
-  }
-
-  function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    root.style.colorScheme = theme;
-    body.setAttribute("data-theme", theme);
-    localStorage.setItem(THEME_KEY, theme);
-    updateThemeLabel();
-  }
-
-  applyTheme(getPreferredTheme());
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(nextTheme);
-    });
-  }
-
-  return {
-    getTheme: () => root.getAttribute("data-theme") || "dark",
-    setLabelResolver(resolver) {
-      labelResolver = resolver;
-      updateThemeLabel();
-    }
-  };
+  toggle?.addEventListener("click", () => {
+    root.dataset.theme = getTheme() === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", getTheme()); } catch { /* Private browsing. */ }
+    refresh();
+  });
+  return { getTheme, setLabelResolver(fn) { label = fn; refresh(); } };
 }

@@ -1,27 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      (() => {
-        const root = document.documentElement;
-        try {
-          const savedTheme = localStorage.getItem("theme");
-          const theme =
-            savedTheme === "light" || savedTheme === "dark"
-              ? savedTheme
-              : window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          root.setAttribute("data-theme", theme);
-          root.style.colorScheme = theme;
-        } catch {
-          root.setAttribute("data-theme", "dark");
-          root.style.colorScheme = "dark";
-        }
-      })();
-    </script>
     <title>Coachtimize Coaching Platform | Full-Stack Case Study</title>
     <meta name="description" content="Full-stack case study for Coachtimize, a coaching platform concept focused on client management, workout workflows, and structured backend logic." />
     <meta name="author" content="Pataki Attila Bence" />
@@ -30,7 +11,6 @@
     <link rel="alternate" hreflang="en" href="https://www.pataki-dev.hu/en/projects/coachtimize" />
     <link rel="alternate" hreflang="x-default" href="https://www.pataki-dev.hu/projects/coachtimize" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#08111f" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pataki Dev" />
     <meta property="og:title" content="Coachtimize Coaching Platform | Full-Stack Case Study" />
@@ -48,14 +28,6 @@
     <meta name="twitter:description" content="Full-stack case study for Coachtimize, a coaching platform concept focused on client management, workout workflows, and structured backend logic." />
     <meta name="twitter:image" content="https://www.pataki-dev.hu/Images/og-pataki-dev.jpg" />
     <meta name="twitter:image:alt" content="Coachtimize Coaching Platform | Full-Stack Case Study" />
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../assets/styles/base.css" />
-    <link rel="stylesheet" href="../../assets/styles/project-detail.css" />
     <script type="application/ld+json">
 [
   {
@@ -102,138 +74,86 @@
   }
 ]
     </script>
-  <link rel="stylesheet" href="/assets/styles/editorial-site.css" /></head>
-  <body data-theme="dark">
-                <header class="topbar site-header">
-  <div class="container topbar-inner">
-    <a href="/en/" class="portfolio-logo">Pataki Attila Bence</a>
-    <nav class="nav" id="siteNav" aria-label="Primary navigation">
-      <div class="nav-links">
-              <a href="/en/#about" data-i18n="nav.about">About</a>
-              <a href="/en/#services" data-i18n="nav.services">Services</a>
-              <a href="/en/pricing" data-i18n="nav.pricing">Pricing</a>
-              <a href="/en/projects" data-i18n="nav.projects">Projects</a>
-              <a href="/en/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/en/contact" data-i18n="nav.contact">Contact</a>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+    <link rel="alternate icon" href="/favicon.ico?v=4">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+    <meta name="theme-color" content="#faf9f5">
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/styles/base.css">
+    <link rel="stylesheet" href="/assets/styles/work.css">
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <nav id="siteNav" aria-label="Main navigation"><a href="/en/projects">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a></nav>
+        <div class="tools">
+          <div class="languages" role="group" aria-label="Language"><a hreflang="hu" lang="hu" data-lang-url="/projects/coachtimize" href="/projects/coachtimize">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/projects/coachtimize" href="/en/projects/coachtimize" aria-current="true">EN</a></div>
+          <button type="button" class="theme-switch" id="themeToggle" aria-label="Switch theme"></button>
+          <a class="button" href="/en/contact">Contact</a>
+          <button type="button" class="menu-icon" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavOverlay"><span></span><span></span></button>
+        </div>
       </div>
-    </nav>
-    <div class="header-actions">
-      <div class="language-switcher" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang-btn="hu" data-lang-url="/projects/coachtimize" aria-pressed="false">HU</button>
-            <button type="button" class="lang-btn is-active" data-lang-btn="en" data-lang-url="/en/projects/coachtimize" aria-pressed="true">EN</button>
+    </header>
+    <dialog id="mobileNavOverlay" aria-label="Mobile navigation">
+      <div class="wrap mobile-top"><a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <button type="button" id="mobileNavClose" class="menu-icon" aria-label="Close menu" autofocus><span></span><span></span></button>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch theme">
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">☼</span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">◐</span>
-      </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNavOverlay">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-    <div class="mobile-nav-overlay site-mobile-nav" id="mobileNavOverlay" aria-hidden="true" inert>
-  <div class="mobile-nav-shell">
-    <div class="mobile-nav-header">
-      <a href="/en/" class="portfolio-logo">Pataki Attila Bence</a>
-      <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu"><span></span><span></span></button>
-    </div>
-    <nav class="mobile-nav-links" aria-label="Mobile navigation">
-              <a href="/en/#about" data-i18n="nav.about">About</a>
-              <a href="/en/#services" data-i18n="nav.services">Services</a>
-              <a href="/en/pricing" data-i18n="nav.pricing">Pricing</a>
-              <a href="/en/projects" data-i18n="nav.projects">Projects</a>
-              <a href="/en/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/en/contact" data-i18n="nav.contact">Contact</a>
-    </nav>
-    <div class="mobile-nav-footer">
-      <div class="language-switcher" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang-btn="hu" data-lang-url="/projects/coachtimize" aria-pressed="false">HU</button>
-            <button type="button" class="lang-btn is-active" data-lang-btn="en" data-lang-url="/en/projects/coachtimize" aria-pressed="true">EN</button>
+      <nav class="wrap mobile-links" aria-label="Mobile navigation"><a href="/en/projects">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a> <a href="/en/contact">Contact</a></nav>
+      <div class="wrap mobile-end"><div class="languages" role="group" aria-label="Language"><a hreflang="hu" lang="hu" data-lang-url="/projects/coachtimize" href="/projects/coachtimize">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/projects/coachtimize" href="/en/projects/coachtimize" aria-current="true">EN</a></div></div>
+    </dialog>
+    <main class="work wrap" id="main">
+      <a class="work-back" href="/en/projects">All work</a>
+      <div class="work-heading work-heading--coachtimize">
+        <div>
+          <h1>Coachtimize</h1>
+          <p class="eyebrow">Coaching platform &nbsp; / &nbsp; Web app</p>
+        </div>
+        <p>I built Coachtimize so coaches could manage clients, assign training plans and reply to messages in one place.</p>
       </div>
-    </div>
-  </div>
-</div>
-    <main>
-      <section class="project-hero">
-        <div class="container">
-          <div class="hero-card">
-            <p class="eyebrow" data-i18n="project.coachtimize.eyebrow">Full-Stack Application</p>
-            <h1 class="hero-title" data-i18n="project.coachtimize.title">Coachtimize</h1>
-            <p class="hero-description" data-i18n="project.coachtimize.description">A full-stack coaching platform built to help coaches manage clients, assign workout plans, and communicate in one place. Designed with structured backend logic, authentication, and a real workflow-oriented system architecture.</p>
-            <div class="hero-meta">
-              <span class="meta-pill" data-i18n="project.coachtimize.meta1">Status: Built project</span>
-              <span class="meta-pill" data-i18n="project.coachtimize.meta2">Focus: Full-Stack Development</span>
-              <span class="meta-pill" data-i18n="project.coachtimize.meta3">Type: Coaching Platform</span>
-            </div>
-          </div>
+      <div class="work-shots">
+        <a href="/Images/coachtimize-login-960.jpg"><img src="/Images/coachtimize-login-960.jpg" alt="Sign in" width="960" height="680" decoding="async"></a>
+        <a href="/Images/coachtimize-dashboard-960.jpg"><img src="/Images/coachtimize-dashboard-960.jpg" alt="Coach dashboard" width="960" height="684" decoding="async"></a>
+      </div>
+      <section class="work-note">
+        <h2>The coach’s view</h2>
+        <div>
+          <p>Coaches can open a client profile from the dashboard, choose a workout plan and assign it to that client.</p>
         </div>
       </section>
-
-      <section class="section">
-        <div class="container">
-          <div class="panel">
-            <h2 data-i18n="project.preview">Product preview</h2>
-            <div class="mockup-grid">
-              <div class="mockup"><img src="../../Images/coachtimize-login-960.jpg" srcset="../../Images/coachtimize-login-960.jpg 960w, ../../Images/coachtimize-login.png 1253w" sizes="(max-width: 980px) calc(100vw - 44px), 50vw" alt="Coachtimize login screen" width="1253" height="887" loading="lazy" decoding="async" data-i18n="project.coachtimize.loginAlt" data-i18n-attr="alt" /></div>
-              <div class="mockup"><img src="../../Images/coachtimize-dashboard-960.jpg" srcset="../../Images/coachtimize-dashboard-960.jpg 960w, ../../Images/coachtimize-dashboard.png 1248w" sizes="(max-width: 980px) calc(100vw - 44px), 50vw" alt="Coachtimize dashboard" width="1248" height="889" loading="lazy" decoding="async" data-i18n="project.coachtimize.dashboardAlt" data-i18n-attr="alt" /></div>
-            </div>
-          </div>
+      <section class="work-note">
+        <h2>Sign-in and permissions</h2>
+        <div>
+          <p>A coach works with many clients while each athlete needs their own plan. I designed the database, sign-in flow and permissions around those different roles.</p>
         </div>
       </section>
-
-      <section class="section">
-        <div class="container content-grid">
-          <div class="main-column">
-            <article class="panel"><h2 data-i18n="project.coachtimize.problemTitle">What problem it solves</h2><p data-i18n="project.coachtimize.problemText1">Coaches often manage clients, workout plans, appointments, and communication across multiple disconnected tools. That creates unnecessary friction, makes follow-up harder, and turns even simple operations into manual overhead.</p><p data-i18n="project.coachtimize.problemText2">Without a centralized system, client information and coaching workflows become harder to track consistently, especially when the number of clients grows.</p></article>
-            <article class="panel"><h2 data-i18n="project.coachtimize.whyTitle">Why I built it</h2><p data-i18n="project.coachtimize.whyText1">I built Coachtimize to move beyond isolated features and think in terms of a real product-level workflow. I wanted a project where user roles, connected data, and day-to-day usability all matter at the same time.</p><p data-i18n="project.coachtimize.whyText2">The coaching domain was a strong fit because it has clear business logic, repeating processes, and enough complexity for architecture and UX decisions to actually matter.</p></article>
-            <article class="panel highlight-box"><h2 data-i18n="project.coachtimize.solutionTitle">The Solution</h2><p data-i18n="project.coachtimize.solutionText1">Coachtimize was built as a full-stack platform to bring those workflows into one system. It allows coaches to manage clients, assign workout plans, communicate more efficiently, and work from a structured dashboard instead of scattered tools.</p><p data-i18n="project.coachtimize.solutionText2">The goal was to create something that feels practical and product-like, not just technically functional.</p></article>
-            <article class="panel"><h2 data-i18n="project.coachtimize.featuresTitle">Key Features</h2><ul class="feature-list"><li data-i18n="project.coachtimize.feature1">Client management and structured profile handling</li><li data-i18n="project.coachtimize.feature2">Workout plan assignment for individual clients</li><li data-i18n="project.coachtimize.feature3">Authentication and role-based access logic</li><li data-i18n="project.coachtimize.feature4">Dashboard interface for workflow overview</li><li data-i18n="project.coachtimize.feature5">Coach-client communication features</li></ul></article>
-            <article class="panel"><h2 data-i18n="project.coachtimize.challengesTitle">Challenges and Thinking</h2><p data-i18n="project.coachtimize.challengesText1">One of the main challenges was designing a system that supports real coaching workflows without becoming overloaded or hard to navigate. A platform like this needs clear data structure, but also a frontend that feels understandable and efficient.</p><p data-i18n="project.coachtimize.challengesText2">Another important part was thinking through how backend logic, authentication, and user-facing actions connect into one coherent product experience.</p></article>
-            <article class="panel"><h2 data-i18n="project.coachtimize.outcomeTitle">Outcome</h2><p data-i18n="project.coachtimize.outcomeText1">This project gave me stronger hands-on experience in full-stack thinking, backend structure, and building a system around a real-world use case.</p><p data-i18n="project.coachtimize.outcomeText2">More importantly, it helped me move beyond isolated features and think in terms of workflows, user roles, and product architecture.</p></article>
-          </div>
-          <aside class="side-column">
-            <article class="panel"><h2 data-i18n="project.coachtimize.roleTitle">My Role</h2><ul class="role-list"><li data-i18n="project.coachtimize.role1">Full-stack development</li><li data-i18n="project.coachtimize.role2">Backend logic design</li><li data-i18n="project.coachtimize.role3">Database structure planning</li><li data-i18n="project.coachtimize.role4">Frontend UI implementation</li><li data-i18n="project.coachtimize.role5">Workflow-oriented system thinking</li></ul></article>
-            <article class="panel"><h2 data-i18n="project.coachtimize.stackTitle">Tech stack</h2><ul class="stack-badges" role="list"><li class="meta-pill" data-i18n="project.coachtimize.stack1">HTML</li><li class="meta-pill" data-i18n="project.coachtimize.stack2">CSS</li><li class="meta-pill" data-i18n="project.coachtimize.stack3">JavaScript</li><li class="meta-pill" data-i18n="project.coachtimize.stack4">Node.js</li><li class="meta-pill" data-i18n="project.coachtimize.stack5">Authentication Logic</li><li class="meta-pill" data-i18n="project.coachtimize.stack6">Database Handling</li></ul></article>
-            <article class="panel links"><h2 data-i18n="project.linksTitle">Links</h2><ul class="link-list"><li><a href="/en/projects" data-i18n="project.links.projects">Back to portfolio projects</a></li><li><a href="/en/#contact" data-i18n="project.links.contact">Contact section</a></li></ul></article>
-          </aside>
+      <section class="work-note">
+        <h2>Implementation</h2>
+        <div>
+          <p>I built the interface in HTML, CSS and JavaScript and implemented the Node.js application logic and database connections.</p>
         </div>
       </section>
-
-      <section class="section project-cta-section">
-        <div class="container">
-          <div class="panel project-cta">
-            <h2 data-i18n="project.cta.title">Planning a similar system?</h2>
-            <p data-i18n="project.cta.text">If you need a website, web app, automation workflow, or API integration that solves a real business problem, send me the project context and I will help shape the next step.</p>
-            <div class="project-cta-actions">
-              <a href="/en/contact" class="btn btn-primary" data-i18n="project.cta.primary">Start a project</a>
-              <a href="/en/projects" class="btn btn-secondary" data-i18n="project.cta.secondary">Back to projects</a>
-            </div>
-          </div>
-        </div>
+      <section class="work-book">
+        <h2>What can we build together?</h2>
+        <a class="button" href="/en/contact">Tell me about your project</a>
       </section>
     </main>
-      <footer class="footer">
-        <div class="container footer-inner footer-grid">
-          <div class="footer-brand">
-            <p data-i18n="footer.rights">© 2026 Pataki Attila Bence</p>
-            <p class="footer-note">Personal portfolio and service website.</p>
-          </div>
-          <nav class="footer-column" aria-label="Footer site links">
-            <h2 class="footer-heading">SITE</h2>
-            <div class="footer-links"><a href="/en/">Home</a><a href="/en/pricing">Pricing</a><a href="/en/projects">Projects</a><a href="/en/blog">Blog</a><a href="/en/contact">Contact</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Social links">
-            <h2 class="footer-heading">SOCIAL</h2>
-            <div class="footer-links"><a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Jogi oldalak">
-            <h2 class="footer-heading">JOGI</h2>
-            <div class="footer-links"><a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a><a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a><a href="/cookie-tajekoztato">Cookie tájékoztató</a><a href="/impresszum">Impresszum</a></div>
-          </nav>
-        </div>
-      </footer>
-    <script type="module" src="../../assets/scripts/project-page.js"></script>
+    <footer class="end">
+      <div class="wrap end-grid">
+        <div class="end-brand"><a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a><p>Websites and custom software</p></div>
+        <nav aria-label="Pages"><h2 class="eyebrow">Pages</h2><a href="/en/">Home</a> <a href="/en/projects">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a> <a href="/en/contact">Contact</a></nav>
+        <nav aria-label="Social"><h2 class="eyebrow">Social</h2><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a></nav>
+        <nav aria-label="Legal"><h2 class="eyebrow">Legal</h2><a href="/adatkezelesi-tajekoztato">Privacy notice</a> <a href="/szolgaltatasi-feltetelek">Terms of service</a> <a href="/cookie-tajekoztato">Cookie notice</a> <a href="/impresszum">Legal notice</a></nav>
+      </div>
+      <div class="wrap end-note"><span>© 2026 Pataki Attila Bence</span><a href="#top">Back to top ↑</a></div>
+    </footer>
+    <script type="module" src="/assets/scripts/main.js"></script>
   </body>
 </html>

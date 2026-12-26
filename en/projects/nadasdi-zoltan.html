@@ -1,27 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      (() => {
-        const root = document.documentElement;
-        try {
-          const savedTheme = localStorage.getItem("theme");
-          const theme =
-            savedTheme === "light" || savedTheme === "dark"
-              ? savedTheme
-              : window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          root.setAttribute("data-theme", theme);
-          root.style.colorScheme = theme;
-        } catch {
-          root.setAttribute("data-theme", "dark");
-          root.style.colorScheme = "dark";
-        }
-      })();
-    </script>
     <title>Nádasdi Zoltán Personal Trainer Website | Project</title>
     <meta name="description" content="Modern, mobile-friendly service website for a personal trainer, with service presentation and consultation calls to action." />
     <meta name="author" content="Pataki Attila Bence" />
@@ -30,7 +11,6 @@
     <link rel="alternate" hreflang="en" href="https://www.pataki-dev.hu/en/projects/nadasdi-zoltan" />
     <link rel="alternate" hreflang="x-default" href="https://www.pataki-dev.hu/projects/nadasdi-zoltan" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#08111f" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pataki Dev" />
     <meta property="og:title" content="Nádasdi Zoltán Personal Trainer Website | Project" />
@@ -48,14 +28,6 @@
     <meta name="twitter:description" content="Modern, mobile-friendly service website for a personal trainer, with service presentation and consultation calls to action." />
     <meta name="twitter:image" content="https://www.pataki-dev.hu/Images/og-pataki-dev.jpg" />
     <meta name="twitter:image:alt" content="Nádasdi Zoltán Personal Trainer Website | Project" />
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../assets/styles/base.css" />
-    <link rel="stylesheet" href="../../assets/styles/project-detail.css" />
     <script type="application/ld+json">
 [
   {
@@ -102,136 +74,85 @@
   }
 ]
     </script>
-  <link rel="stylesheet" href="/assets/styles/editorial-site.css" /></head>
-  <body data-theme="dark">
-    <header class="topbar site-header">
-  <div class="container topbar-inner">
-    <a href="/en/" class="portfolio-logo">Pataki Attila Bence</a>
-    <nav class="nav" id="siteNav" aria-label="Primary navigation">
-      <div class="nav-links">
-              <a href="/en/#about" data-i18n="nav.about">About</a>
-              <a href="/en/#services" data-i18n="nav.services">Services</a>
-              <a href="/en/pricing" data-i18n="nav.pricing">Pricing</a>
-              <a href="/en/projects" data-i18n="nav.projects">Projects</a>
-              <a href="/en/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/en/contact" data-i18n="nav.contact">Contact</a>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+    <link rel="alternate icon" href="/favicon.ico?v=4">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+    <meta name="theme-color" content="#faf9f5">
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/styles/base.css">
+    <link rel="stylesheet" href="/assets/styles/work.css">
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <nav id="siteNav" aria-label="Main navigation"><a href="/en/projects">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a></nav>
+        <div class="tools">
+          <div class="languages" role="group" aria-label="Language"><a hreflang="hu" lang="hu" data-lang-url="/projects/nadasdi-zoltan" href="/projects/nadasdi-zoltan">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/projects/nadasdi-zoltan" href="/en/projects/nadasdi-zoltan" aria-current="true">EN</a></div>
+          <button type="button" class="theme-switch" id="themeToggle" aria-label="Switch theme"></button>
+          <a class="button" href="/en/contact">Contact</a>
+          <button type="button" class="menu-icon" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavOverlay"><span></span><span></span></button>
+        </div>
       </div>
-    </nav>
-    <div class="header-actions">
-      <div class="language-switcher" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang-btn="hu" data-lang-url="/projects/nadasdi-zoltan" aria-pressed="false">HU</button>
-            <button type="button" class="lang-btn is-active" data-lang-btn="en" data-lang-url="/en/projects/nadasdi-zoltan" aria-pressed="true">EN</button>
+    </header>
+    <dialog id="mobileNavOverlay" aria-label="Mobile navigation">
+      <div class="wrap mobile-top"><a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <button type="button" id="mobileNavClose" class="menu-icon" aria-label="Close menu" autofocus><span></span><span></span></button>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch theme">
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">☼</span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">◐</span>
-      </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNavOverlay">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-    <div class="mobile-nav-overlay site-mobile-nav" id="mobileNavOverlay" aria-hidden="true" inert>
-  <div class="mobile-nav-shell">
-    <div class="mobile-nav-header">
-      <a href="/en/" class="portfolio-logo">Pataki Attila Bence</a>
-      <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu"><span></span><span></span></button>
-    </div>
-    <nav class="mobile-nav-links" aria-label="Mobile navigation">
-              <a href="/en/#about" data-i18n="nav.about">About</a>
-              <a href="/en/#services" data-i18n="nav.services">Services</a>
-              <a href="/en/pricing" data-i18n="nav.pricing">Pricing</a>
-              <a href="/en/projects" data-i18n="nav.projects">Projects</a>
-              <a href="/en/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/en/contact" data-i18n="nav.contact">Contact</a>
-    </nav>
-    <div class="mobile-nav-footer">
-      <div class="language-switcher" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang-btn="hu" data-lang-url="/projects/nadasdi-zoltan" aria-pressed="false">HU</button>
-            <button type="button" class="lang-btn is-active" data-lang-btn="en" data-lang-url="/en/projects/nadasdi-zoltan" aria-pressed="true">EN</button>
+      <nav class="wrap mobile-links" aria-label="Mobile navigation"><a href="/en/projects">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a> <a href="/en/contact">Contact</a></nav>
+      <div class="wrap mobile-end"><div class="languages" role="group" aria-label="Language"><a hreflang="hu" lang="hu" data-lang-url="/projects/nadasdi-zoltan" href="/projects/nadasdi-zoltan">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/projects/nadasdi-zoltan" href="/en/projects/nadasdi-zoltan" aria-current="true">EN</a></div></div>
+    </dialog>
+    <main class="work wrap" id="main">
+      <a class="work-back" href="/en/projects">All work</a>
+      <div class="work-heading work-heading--nadasdi-zoltan">
+        <div>
+          <h1>Nádasdi Zoltán</h1>
+          <p class="eyebrow">Personal trainer &nbsp; / &nbsp; Client website</p>
+        </div>
+        <p>I built a mobile-friendly website for personal trainer Zoltán Nádasdi where prospective clients can explore his services and request a consultation.</p>
       </div>
-    </div>
-  </div>
-</div>
-
-    <main>
-      <section class="project-hero">
-        <div class="container">
-          <div class="hero-card">
-            <p class="eyebrow">Service Website</p>
-            <h1 class="hero-title">Nádasdi Zoltán Personal Trainer Website</h1>
-            <p class="hero-description">A modern, mobile-friendly introductory website created for a personal trainer. It clearly presents the services, the first-session process, and the available contact options.</p>
-            <div class="hero-meta">
-              <span class="meta-pill">Client project</span>
-              <span class="meta-pill">Service website</span>
-              <span class="meta-pill">Mobile-friendly design</span>
-            </div>
-          </div>
+      <a class="work-coach" href="/Images/personal_trainer-960.jpg">
+        <img src="/Images/personal_trainer-960.jpg" alt="Zoltán Nádasdi’s website, full size" width="960" height="1944" decoding="async">
+      </a>
+      <section class="work-note">
+        <h2>What happens at the first session?</h2>
+        <div>
+          <p>Alongside the services, I outlined the first session so clients know what to expect before getting in touch.</p>
         </div>
       </section>
-
-      <section class="section">
-        <div class="container">
-          <div class="panel">
-            <h2>Product preview</h2>
-            <div class="mockup-grid mockup-grid-single">
-              <div class="mockup project-preview-image"><img src="../../Images/personal_trainer-960.jpg" srcset="../../Images/personal_trainer-640.jpg 640w, ../../Images/personal_trainer-960.jpg 960w, ../../Images/personal_trainer.png 1920w" sizes="(max-width: 980px) calc(100vw - 44px), 760px" alt="Nádasdi Zoltán personal trainer website screenshot" width="1920" height="3887" loading="lazy" decoding="async" /></div>
-            </div>
-          </div>
+      <section class="work-note">
+        <h2>Enquiring on mobile</h2>
+        <div>
+          <p>The introduction, service descriptions and FAQ lead directly to a consultation request. I designed navigation and controls for small screens as well.</p>
         </div>
       </section>
-
-      <section class="section">
-        <div class="container content-grid">
-          <div class="main-column">
-            <article class="panel"><h2>The problem</h2><p>For a personal trainer, it is important that visitors quickly understand who the service is for, how the collaboration works, and how they can get started.</p></article>
-            <article class="panel highlight-box"><h2>The solution</h2><p>The website leads visitors through a simple, trust-building user path from the introduction to services, FAQs, and finally the consultation request.</p></article>
-            <article class="panel"><h2>Key features</h2><ul class="feature-list"><li>Service presentation</li><li>Consultation calls to action</li><li>First-session process explanation</li><li>Frequently asked questions</li><li>Responsive layout</li><li>Contact options</li><li>Mobile-optimized navigation</li></ul></article>
-            <article class="panel"><h2>Outcome</h2><p>The result is a clean, easy-to-use service website that supports the trainer's professional presentation and guides interested visitors toward consultation.</p></article>
-          </div>
-          <aside class="side-column">
-            <article class="panel"><h2>My role</h2><ul class="role-list"><li>Website structure planning</li><li>Frontend development</li><li>Responsive design</li><li>Content hierarchy planning</li><li>CTA and user path planning</li></ul></article>
-            <article class="panel"><h2>Tech stack</h2><ul class="stack-badges" role="list"><li class="meta-pill">HTML</li><li class="meta-pill">CSS</li><li class="meta-pill">JavaScript</li><li class="meta-pill">Responsive design</li><li class="meta-pill">Vercel</li></ul></article>
-            <article class="panel links"><h2 data-i18n="project.linksTitle">Links</h2><ul class="link-list"><li><a href="/en/projects" data-i18n="project.links.projects">Back to portfolio projects</a></li><li><a href="/en/contact">Contact page</a></li></ul></article>
-          </aside>
+      <section class="work-note">
+        <h2>Implementation</h2>
+        <div>
+          <p>I designed the information hierarchy and responsive interface. The site uses HTML, CSS and JavaScript and runs on Vercel.</p>
         </div>
       </section>
-
-      <section class="section project-cta-section">
-        <div class="container">
-          <div class="panel project-cta">
-            <h2 data-i18n="project.cta.title">Planning a similar system?</h2>
-            <p data-i18n="project.cta.text">If you need a website, web app, automation workflow, or API integration that solves a real business problem, send me the project context and I will help shape the next step.</p>
-            <div class="project-cta-actions">
-              <a href="/en/contact" class="btn btn-primary" data-i18n="project.cta.primary">Start a project</a>
-              <a href="/en/projects" class="btn btn-secondary" data-i18n="project.cta.secondary">Back to projects</a>
-            </div>
-          </div>
-        </div>
+      <section class="work-book">
+        <h2>What can we build together?</h2>
+        <a class="button" href="/en/contact">Tell me about your project</a>
       </section>
     </main>
-      <footer class="footer">
-        <div class="container footer-inner footer-grid">
-          <div class="footer-brand">
-            <p data-i18n="footer.rights">© 2026 Pataki Attila Bence</p>
-            <p class="footer-note">Personal portfolio and service website.</p>
-          </div>
-          <nav class="footer-column" aria-label="Footer site links">
-            <h2 class="footer-heading">SITE</h2>
-            <div class="footer-links"><a href="/en/">Home</a><a href="/en/pricing">Pricing</a><a href="/en/projects">Projects</a><a href="/en/blog">Blog</a><a href="/en/contact">Contact</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Social links">
-            <h2 class="footer-heading">SOCIAL</h2>
-            <div class="footer-links"><a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Jogi oldalak">
-            <h2 class="footer-heading">JOGI</h2>
-            <div class="footer-links"><a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a><a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a><a href="/cookie-tajekoztato">Cookie tájékoztató</a><a href="/impresszum">Impresszum</a></div>
-          </nav>
-        </div>
-      </footer>
-    <script type="module" src="../../assets/scripts/project-page.js"></script>
+    <footer class="end">
+      <div class="wrap end-grid">
+        <div class="end-brand"><a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a><p>Websites and custom software</p></div>
+        <nav aria-label="Pages"><h2 class="eyebrow">Pages</h2><a href="/en/">Home</a> <a href="/en/projects">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a> <a href="/en/contact">Contact</a></nav>
+        <nav aria-label="Social"><h2 class="eyebrow">Social</h2><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a></nav>
+        <nav aria-label="Legal"><h2 class="eyebrow">Legal</h2><a href="/adatkezelesi-tajekoztato">Privacy notice</a> <a href="/szolgaltatasi-feltetelek">Terms of service</a> <a href="/cookie-tajekoztato">Cookie notice</a> <a href="/impresszum">Legal notice</a></nav>
+      </div>
+      <div class="wrap end-note"><span>© 2026 Pataki Attila Bence</span><a href="#top">Back to top ↑</a></div>
+    </footer>
+    <script type="module" src="/assets/scripts/main.js"></script>
   </body>
 </html>

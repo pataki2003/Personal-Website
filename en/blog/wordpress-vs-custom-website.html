@@ -1,27 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      (() => {
-        const root = document.documentElement;
-        try {
-          const savedTheme = localStorage.getItem("theme");
-          const theme =
-            savedTheme === "light" || savedTheme === "dark"
-              ? savedTheme
-              : window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          root.setAttribute("data-theme", theme);
-          root.style.colorScheme = theme;
-        } catch {
-          root.setAttribute("data-theme", "dark");
-          root.style.colorScheme = "dark";
-        }
-      })();
-    </script>
     <title>WordPress or a Custom Website? | Pataki Attila Bence</title>
     <meta name="description" content="When WordPress is enough, when a custom website is more useful, and how to decide based on performance, flexibility, SEO, and maintenance." />
     <meta name="author" content="Pataki Attila Bence" />
@@ -30,7 +11,6 @@
     <link rel="alternate" hreflang="en" href="https://www.pataki-dev.hu/en/blog/wordpress-vs-custom-website" />
     <link rel="alternate" hreflang="x-default" href="https://www.pataki-dev.hu/blog/wordpress-vagy-egyedi-weboldal" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#08111f" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pataki Dev" />
     <meta property="og:title" content="WordPress or a Custom Website? | Pataki Attila Bence" />
@@ -48,14 +28,6 @@
     <meta name="twitter:description" content="When WordPress is enough, when a custom website is more useful, and how to decide based on performance, flexibility, SEO, and maintenance." />
     <meta name="twitter:image" content="https://www.pataki-dev.hu/Images/og-pataki-dev.jpg" />
     <meta name="twitter:image:alt" content="WordPress or a custom website?" />
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../assets/styles/base.css" />
-    <link rel="stylesheet" href="../../assets/styles/home.css" />
     <script type="application/ld+json">
 [
   {
@@ -83,103 +55,87 @@
   }
 ]
     </script>
-  <link rel="stylesheet" href="/assets/styles/editorial-site.css" /></head>
-  <body data-theme="light">
-    <div class="site-shell">
-      <header class="topbar site-header">
-  <div class="container topbar-inner">
-    <a href="/en/" class="portfolio-logo">Pataki Attila Bence</a>
-    <nav class="nav" id="siteNav" aria-label="Primary navigation">
-      <div class="nav-links">
-              <a href="/en/#about" data-i18n="nav.about">About</a>
-              <a href="/en/#services" data-i18n="nav.services">Services</a>
-              <a href="/en/pricing" data-i18n="nav.pricing">Pricing</a>
-              <a href="/en/projects" data-i18n="nav.projects">Projects</a>
-              <a href="/en/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/en/contact" data-i18n="nav.contact">Contact</a>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+    <link rel="alternate icon" href="/favicon.ico?v=4">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+    <meta name="theme-color" content="#faf9f5">
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/styles/base.css">
+    <link rel="stylesheet" href="/assets/styles/pages.css">
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <nav id="siteNav" aria-label="Main navigation"><a href="/en/projects">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a></nav>
+        <div class="tools">
+          <div class="languages" role="group" aria-label="Language"><a hreflang="hu" lang="hu" data-lang-url="/blog/wordpress-vagy-egyedi-weboldal" href="/blog/wordpress-vagy-egyedi-weboldal">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/blog/wordpress-vs-custom-website" href="/en/blog/wordpress-vs-custom-website" aria-current="true">EN</a></div>
+          <button type="button" class="theme-switch" id="themeToggle" aria-label="Switch theme"></button>
+          <a class="button" href="/en/contact">Contact</a>
+          <button type="button" class="menu-icon" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavOverlay"><span></span><span></span></button>
+        </div>
       </div>
-    </nav>
-    <div class="header-actions">
-      <div class="language-switcher" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang-btn="hu" data-lang-url="/blog/wordpress-vagy-egyedi-weboldal" aria-pressed="false">HU</button>
-            <button type="button" class="lang-btn is-active" data-lang-btn="en" data-lang-url="/en/blog/wordpress-vs-custom-website" aria-pressed="true">EN</button>
+    </header>
+    <dialog id="mobileNavOverlay" aria-label="Mobile navigation">
+      <div class="wrap mobile-top"><a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <button type="button" id="mobileNavClose" class="menu-icon" aria-label="Close menu" autofocus><span></span><span></span></button>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch theme">
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">☼</span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">◐</span>
-      </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNavOverlay">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-      <div class="mobile-nav-overlay site-mobile-nav" id="mobileNavOverlay" aria-hidden="true" inert>
-  <div class="mobile-nav-shell">
-    <div class="mobile-nav-header">
-      <a href="/en/" class="portfolio-logo">Pataki Attila Bence</a>
-      <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu"><span></span><span></span></button>
-    </div>
-    <nav class="mobile-nav-links" aria-label="Mobile navigation">
-              <a href="/en/#about" data-i18n="nav.about">About</a>
-              <a href="/en/#services" data-i18n="nav.services">Services</a>
-              <a href="/en/pricing" data-i18n="nav.pricing">Pricing</a>
-              <a href="/en/projects" data-i18n="nav.projects">Projects</a>
-              <a href="/en/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/en/contact" data-i18n="nav.contact">Contact</a>
-    </nav>
-    <div class="mobile-nav-footer">
-      <div class="language-switcher" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang-btn="hu" data-lang-url="/blog/wordpress-vagy-egyedi-weboldal" aria-pressed="false">HU</button>
-            <button type="button" class="lang-btn is-active" data-lang-btn="en" data-lang-url="/en/blog/wordpress-vs-custom-website" aria-pressed="true">EN</button>
-      </div>
-    </div>
-  </div>
-</div>
-      <main>
+      <nav class="wrap mobile-links" aria-label="Mobile navigation"><a href="/en/projects">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a> <a href="/en/contact">Contact</a></nav>
+      <div class="wrap mobile-end"><div class="languages" role="group" aria-label="Language"><a hreflang="hu" lang="hu" data-lang-url="/blog/wordpress-vagy-egyedi-weboldal" href="/blog/wordpress-vagy-egyedi-weboldal">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/blog/wordpress-vs-custom-website" href="/en/blog/wordpress-vs-custom-website" aria-current="true">EN</a></div></div>
+    </dialog>
+    <main id="main" class="wrap guide guide-post">
         <article>
-          <section class="content-hero"><div class="container"><div class="content-hero-card"><p class="eyebrow">Custom development</p><h1>WordPress or a custom website?</h1><p class="section-text">There is no universal answer. The right choice depends on how unique your offer is, how much performance and control you need, and who will maintain the website later.</p><div class="article-meta"><span class="meta-pill">July 16, 2026</span><span class="meta-pill">WordPress</span><span class="meta-pill">Custom website</span></div></div></div></section>
-          <section class="section"><div class="container content-grid-two"><div class="content-panel article-body">
-            <p>WordPress is a good choice in many situations. If you need frequent blog publishing, easy content editing, or existing plugins, it can get you moving quickly. Problems usually begin when a template is forced to carry too much custom business logic, visual detail, or performance expectation.</p>
-            <h2>When is WordPress enough?</h2>
-            <p>If the website mainly publishes content, multiple people need to edit it, and reliable plugins can cover the needed functionality, WordPress can be practical. Good hosting, a small number of maintained plugins, and regular updates matter a lot.</p>
-            <h2>When is a custom website better?</h2>
-            <p>Custom development is stronger when you need precise control over frontend structure, performance, the visual system, or API connections. A static or lightweight custom website has fewer moving parts, so it can be fast, clear, and easier to optimize.</p>
-            <h2>For SEO, the platform is not the whole answer</h2>
-            <p>WordPress or custom HTML does not automatically guarantee good SEO. A search-friendly base needs clear information architecture, unique titles and descriptions, fast loading, mobile-friendly layout, useful internal links, and strong content. The platform is only the tool.</p>
-            <h2>Maintenance and ownership</h2>
-            <p>With WordPress, you need to consider updates, plugins, and security attention. With a custom static website, there are fewer recurring technical moving parts, but content changes may require developer work or a planned editing workflow.</p>
-            <h2>How to decide</h2>
-            <ul>
-              <li>If frequent editable content and blog publishing are central, WordPress may be a good option.</li>
-              <li>If you need a fast, controlled, lead-focused service website, custom development is a strong fit.</li>
-              <li>If future web apps, integrations, or automation are likely, a clean technical foundation is worth planning early.</li>
-            </ul>
-            <p>The decision should not be based on hype. It should be based on the business job the website must do.</p>
-          </div><aside class="content-panel highlight-box"><h2>Related links</h2><ul class="content-list"><li><a class="project-link" href="/en/website-development">Custom website development</a></li><li><a class="project-link" href="/en/blog/website-development-costs">How much does a website cost?</a></li><li><a class="project-link" href="/en/web-application-development">Web application development</a></li></ul></aside></div></section>
+          <div class="guide-title">
+            <p class="eyebrow"><a href="/en/blog">Blog</a> &nbsp;/&nbsp; Custom development</p>
+            <h1>WordPress or <em>a custom website?</em></h1>
+            <p class="guide-lead">A weekly magazine needs a good editing experience. A site built for quote requests needs a clear path for the visitor. The right choice depends on the work the site has to do.</p>
+            <time datetime="2026-07-16">July 16, 2026</time>
+          </div>
+          <div class="guide-reading">
+            <div class="guide-prose">
+              <p>WordPress is a good choice in many situations. If you need frequent blog publishing, easy content editing, or existing plugins, it can get you moving quickly. Problems usually begin when a template is forced to carry too much custom business logic, visual detail, or performance expectation.</p>
+              <h2>When is WordPress enough?</h2>
+              <p>If the website mainly publishes content, multiple people need to edit it, and reliable plugins can cover the needed functionality, WordPress can be practical. Good hosting, a small number of maintained plugins, and regular updates matter a lot.</p>
+              <h2>When is a custom website better?</h2>
+              <p>Custom development is stronger when you need precise control over frontend structure, performance, the visual system, or API connections. A static or lightweight custom website has fewer moving parts, so it can be fast, clear, and easier to optimize.</p>
+              <h2>For SEO, the platform is not the whole answer</h2>
+              <p>WordPress or custom HTML does not automatically guarantee good SEO. A search-friendly base needs clear information architecture, unique titles and descriptions, fast loading, mobile-friendly layout, useful internal links, and strong content. The platform is only the tool.</p>
+              <h2>Maintenance and ownership</h2>
+              <p>With WordPress, you need to consider updates, plugins, and security attention. With a custom static website, there are fewer recurring technical moving parts, but content changes may require developer work or a planned editing workflow.</p>
+              <h2>How to decide</h2>
+              <ul>
+                <li>If frequent editable content and blog publishing are central, WordPress may be a good option.</li>
+                <li>If you need a fast, controlled, lead-focused service website, custom development is a strong fit.</li>
+                <li>If future web apps, integrations, or automation are likely, a clean technical foundation is worth planning early.</li>
+              </ul>
+              <p>The decision should not be based on hype. It should be based on the business job the website must do.</p>
+            </div>
+            <aside class="guide-links">
+              <h2>Related pages</h2>
+              <a class="more" href="/en/website-development">Custom website development</a>
+              <a class="more" href="/en/blog/website-development-costs">How much does a website cost?</a>
+              <a class="more" href="/en/web-application-development">Web application development</a>
+              <a class="more" href="/en/blog">All articles</a>
+            </aside>
+          </div>
         </article>
       </main>
-      <footer class="footer">
-        <div class="container footer-inner footer-grid">
-          <div class="footer-brand">
-            <p data-i18n="footer.rights">© 2026 Pataki Attila Bence</p>
-            <p class="footer-note">Personal portfolio and service website.</p>
-          </div>
-          <nav class="footer-column" aria-label="Footer site links">
-            <h2 class="footer-heading">SITE</h2>
-            <div class="footer-links"><a href="/en/">Home</a><a href="/en/pricing">Pricing</a><a href="/en/projects">Projects</a><a href="/en/blog">Blog</a><a href="/en/contact">Contact</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Social links">
-            <h2 class="footer-heading">SOCIAL</h2>
-            <div class="footer-links"><a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Jogi oldalak">
-            <h2 class="footer-heading">JOGI</h2>
-            <div class="footer-links"><a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a><a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a><a href="/cookie-tajekoztato">Cookie tájékoztató</a><a href="/impresszum">Impresszum</a></div>
-          </nav>
-        </div>
-      </footer>
-    </div>
-    <script type="module" src="../../assets/scripts/main.js"></script>
+    <footer class="end">
+      <div class="wrap end-grid">
+        <div class="end-brand"><a class="wordmark" href="/en/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a><p>Websites and custom software</p></div>
+        <nav aria-label="Pages"><h2 class="eyebrow">Pages</h2><a href="/en/">Home</a> <a href="/en/projects">Work</a> <a href="/en/#services">Services</a> <a href="/en/pricing">Pricing</a> <a href="/en/#about">About</a> <a href="/en/blog">Blog</a> <a href="/en/contact">Contact</a></nav>
+        <nav aria-label="Social"><h2 class="eyebrow">Social</h2><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a></nav>
+        <nav aria-label="Legal"><h2 class="eyebrow">Legal</h2><a href="/adatkezelesi-tajekoztato">Privacy notice</a> <a href="/szolgaltatasi-feltetelek">Terms of service</a> <a href="/cookie-tajekoztato">Cookie notice</a> <a href="/impresszum">Legal notice</a></nav>
+      </div>
+      <div class="wrap end-note"><span>© 2026 Pataki Attila Bence</span><a href="#top">Back to top ↑</a></div>
+    </footer>
+    <script type="module" src="/assets/scripts/main.js"></script>
   </body>
 </html>

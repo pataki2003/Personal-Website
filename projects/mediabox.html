@@ -3,13 +3,6 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <script>
-      try {
-        const t = localStorage.getItem("theme");
-        document.documentElement.dataset.theme =
-          t === "dark" ? "dark" : "light";
-      } catch {}
-    </script>
     <title>MEDIABOX | Üzleti weboldal és belső CRM | Pataki Attila Bence</title>
     <meta
       name="description"
@@ -65,18 +58,6 @@
       name="twitter:image"
       content="https://www.pataki-dev.hu/Images/og-portfolio.jpg"
     />
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/assets/styles/base.css" />
-    <link rel="stylesheet" href="/assets/styles/portfolio.css" />
-    <link rel="stylesheet" href="/assets/styles/editorial-site.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -96,168 +77,94 @@
         }
       }
     </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+    <link rel="alternate icon" href="/favicon.ico?v=4">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+    <meta name="theme-color" content="#faf9f5">
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/styles/base.css">
+    <link rel="stylesheet" href="/assets/styles/work.css">
   </head>
-  <body class="portfolio-page">
-    <a class="skip-link" href="#main">Ugrás a tartalomra</a>
-    <header class="topbar site-header">
-  <div class="container topbar-inner">
-    <a href="/" class="portfolio-logo">Pataki Attila Bence</a>
-    <nav class="nav" id="siteNav" aria-label="Fő navigáció">
-      <div class="nav-links">
-              <a href="/#about" data-i18n="nav.about">Rólam</a>
-              <a href="/#services" data-i18n="nav.services">Szolgáltatások</a>
-              <a href="/arazas" data-i18n="nav.pricing">Árazás</a>
-              <a href="/projektek" data-i18n="nav.projects">Projektek</a>
-              <a href="/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/kapcsolat" data-i18n="nav.contact">Kapcsolat</a>
-      </div>
-    </nav>
-    <div class="header-actions">
-      <div class="language-switcher" role="group" aria-label="Nyelvválasztó">
-            <button type="button" class="lang-btn is-active" data-lang-btn="hu" data-lang-url="/projects/mediabox" aria-pressed="true">HU</button>
-            <button type="button" class="lang-btn" data-lang-btn="en" data-lang-url="/en/projects/mediabox" aria-pressed="false">EN</button>
-      </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Téma váltása">
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">☼</span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">◐</span>
-      </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Navigáció megnyitása" aria-expanded="false" aria-controls="mobileNavOverlay">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-    <div class="mobile-nav-overlay site-mobile-nav" id="mobileNavOverlay" aria-hidden="true" inert>
-  <div class="mobile-nav-shell">
-    <div class="mobile-nav-header">
-      <a href="/" class="portfolio-logo">Pataki Attila Bence</a>
-      <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Menü bezárása"><span></span><span></span></button>
-    </div>
-    <nav class="mobile-nav-links" aria-label="Mobil navigáció">
-              <a href="/#about" data-i18n="nav.about">Rólam</a>
-              <a href="/#services" data-i18n="nav.services">Szolgáltatások</a>
-              <a href="/arazas" data-i18n="nav.pricing">Árazás</a>
-              <a href="/projektek" data-i18n="nav.projects">Projektek</a>
-              <a href="/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/kapcsolat" data-i18n="nav.contact">Kapcsolat</a>
-    </nav>
-    <div class="mobile-nav-footer">
-      <div class="language-switcher" role="group" aria-label="Nyelvválasztó">
-            <button type="button" class="lang-btn is-active" data-lang-btn="hu" data-lang-url="/projects/mediabox" aria-pressed="true">HU</button>
-            <button type="button" class="lang-btn" data-lang-btn="en" data-lang-url="/en/projects/mediabox" aria-pressed="false">EN</button>
-      </div>
-    </div>
-  </div>
-</div>
-    <main id="main">
-      <section class="portfolio-section detail-hero">
-        <div class="container">
-        <a class="text-link" href="/projektek">← Vissza az összes projekthez</a>
-        <p class="kicker">Projektek / Üzleti weboldal és belső CRM</p>
-        <h1>MEDIABOX<span class="hero-dot">.</span></h1>
-        <p class="detail-lead">A MEDIABOX projekt két összetartozó rendszere: egy publikus oldal a pizzásdoboz-hirdetés bemutatására és egy belső CRM az értékesítési munka követésére.</p>
-        <dl class="case-meta">
-          <div><dt>Státusz</dt><dd>Elkészült weboldal és belső használatú CRM</dd></div>
-          <div><dt>Szerepem</dt><dd>A weboldal és a CRM elkészítése</dd></div>
-        </dl>
-
-        </div>
-      </section>
-      <div class="portfolio-section case-study">
-        <div class="container">
-        <section class="case-section" aria-labelledby="case-1">
-          <div><span class="section-index">01 / A probléma</span><h2 id="case-1">A probléma</h2></div>
-          <div><p>A szolgáltatást külön kell érthetővé tenni a hirdetőknek és a pizzériapartnereknek. Közben az érdeklődők, hívások, teendők és utánkövetések strukturált kezelést igényelnek.</p></div>
-        </section>
-        <section class="case-section" aria-labelledby="case-2">
-          <div><span class="section-index">02 / Mit építettem</span><h2 id="case-2">Mit építettem</h2></div>
-          <div><p>Két célcsoportnak szóló üzleti weboldalt és a hozzá tartozó belső értékesítési ügyfélkezelőt készítettem. A CRM egy helyre rendezi a kapcsolatokat és a következő lépéseket.</p></div>
-        </section>
-        <section class="case-section" aria-labelledby="case-3">
-          <div><span class="section-index">03 / Hogyan működik</span><h2 id="case-3">Hogyan működik</h2></div>
-          <div><p class="case-flow">Partner / lead → ügyféladatlap → aktivitás / hívás → feladat → státusz → utánkövetés</p></div>
-        </section>
-        <section class="case-section" aria-labelledby="case-4">
-          <div><span class="section-index">04 / Fő funkciók</span><h2 id="case-4">Fő funkciók</h2></div>
-          <div><ul>
-                <li>Külön üzenet a hirdetőknek és a pizzériáknak</li>
-                <li>Ügyféladatlapok és értékesítési aktivitások</li>
-                <li>Feladatok, státuszok és utánkövetés</li>
-              </ul></div>
-        </section>
-        <section class="case-section" aria-labelledby="case-5">
-          <div><span class="section-index">05 / Szerepem</span><h2 id="case-5">Szerepem</h2></div>
-          <div><p>A publikus weboldalt és a belső CRM-et készítettem a vállalkozás számára. Az értékesítési adatok a belső rendszerben maradnak; itt nem jelennek meg valódi ügyféladatok.</p></div>
-        </section>
-        <section class="case-section" aria-labelledby="case-6">
-          <div><span class="section-index">06 / Technológia</span><h2 id="case-6">Technológia</h2></div>
-          <div><p>A projekt nyilvános bemutatása nem részletezi a weboldal és a CRM konkrét technológiai stackjét.</p></div>
-        </section>
-        <section class="case-section" aria-labelledby="case-7">
-          <div><span class="section-index">07 / Eredmény / jelenlegi állapot</span><h2 id="case-7">Eredmény / jelenlegi állapot</h2></div>
-          <div><p>A két felület elkészült; a CRM belső használatú. Üzleti teljesítménymutató nincs publikálva.</p></div>
-        </section>
+  <body id="top">
+    <a class="skip" href="#main">Ugrás a tartalomra</a>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <nav id="siteNav" aria-label="Fő navigáció"><a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas">Árak</a> <a href="/#about">Rólam</a> <a href="/blog">Blog</a></nav>
+        <div class="tools">
+          <div class="languages" role="group" aria-label="Nyelvválasztó"><a hreflang="hu" lang="hu" data-lang-url="/projects/mediabox" href="/projects/mediabox" aria-current="true">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/projects/mediabox" href="/en/projects/mediabox">EN</a></div>
+          <button type="button" class="theme-switch" id="themeToggle" aria-label="Téma váltása"></button>
+          <a class="button" href="/kapcsolat">Kapcsolat</a>
+          <button type="button" class="menu-icon" id="navToggle" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mobileNavOverlay"><span></span><span></span></button>
         </div>
       </div>
-      <section class="portfolio-section editorial-section detail-contact">
-        <div class="container section-layout">
-          <div><h2>Hasonló munkáról beszélnél?</h2></div>
-          <div>
-            <p class="section-intro">
-              Van egy weboldal-, rendszer- vagy automatizációs ötleted? Írd meg
-              röviden, vagy beszéljünk róla egy díjmentes első egyeztetésen.
-            </p>
-            <a class="text-link" href="/kapcsolat">Kapcsolatfelvétel ↗</a>
+    </header>
+    <dialog id="mobileNavOverlay" aria-label="Mobil navigáció">
+      <div class="wrap mobile-top"><a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <button type="button" id="mobileNavClose" class="menu-icon" aria-label="Menü bezárása" autofocus><span></span><span></span></button>
+      </div>
+      <nav class="wrap mobile-links" aria-label="Mobil navigáció"><a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas">Árak</a> <a href="/#about">Rólam</a> <a href="/blog">Blog</a> <a href="/kapcsolat">Kapcsolat</a></nav>
+      <div class="wrap mobile-end"><div class="languages" role="group" aria-label="Nyelvválasztó"><a hreflang="hu" lang="hu" data-lang-url="/projects/mediabox" href="/projects/mediabox" aria-current="true">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/projects/mediabox" href="/en/projects/mediabox">EN</a></div></div>
+    </dialog>
+    <main class="work wrap" id="main">
+      <a class="work-back" href="/projektek">Összes munka</a>
+      <div class="work-heading work-heading--mediabox">
+        <div>
+          <h1>MEDIABOX</h1>
+        </div>
+        <p>Pizzásdobozokon hirdető cégeknek és a dobozokat használó pizzériáknak terveztem közös weboldalt. Az értékesítők külön ügyfélkezelőt kaptak.</p>
+      </div>
+      <div class="work-pair">
+        <section>
+          <h2><span aria-hidden="true">01</span>Amit az érdeklődő lát</h2>
+          <a class="work-frame work-frame--site" href="/Images/MediaBox-960.jpg" aria-label="A teljes MEDIABOX weboldal képe">
+            <div class="work-browser">
+              <div aria-hidden="true">MEDIABOX &nbsp; / &nbsp; Weboldal</div>
+              <img src="/Images/MediaBox-960.jpg" alt="A MEDIABOX hirdetési weboldala" width="960" height="2897" decoding="async">
+            </div>
+          </a>
+          <p>A hirdető a megjelenési lehetőségeket látja. A pizzéria a partnerprogram feltételeit és a csatlakozás módját találja meg ugyanazon az oldalon.</p>
+          <a class="more" href="/kapcsolat">Nekem is kell céges weboldal</a>
+        </section>
+        <section>
+          <h2><span aria-hidden="true">02</span>Amit a csapat használ</h2>
+          <div class="work-frame work-frame--crm">
+            <div class="work-crm">
+              <div class="crm-mast"><b>Ügyfélkezelő</b><span>Mintanézet</span></div>
+              <div class="crm-head"><b>Mai teendők</b><span>3 feladat</span></div>
+              <ul>
+                <li><time>09:30</time><span><b>Minta Pizzéria</b>Telefonos egyeztetés</span><span>Visszahívás</span></li>
+                <li><time>11:00</time><span><b>Minta Média</b>Kampányterv elküldése</span><span>Ajánlat</span></li>
+                <li><time>14:00</time><span><b>Minta Bisztró</b>Partneradatok ellenőrzése</span><span>Egyeztetés</span></li>
+              </ul>
+            </div>
           </div>
+          <p>Hívás után az értékesítő rögzíti, miben állapodtak meg. Az ügyfél adatlapján azt is látja, mikor kell visszahívni, vagy kinek kell ajánlatot küldeni.</p>
+          <a class="more" href="/kapcsolat">Ügyfélkezelőről egyeztetnék</a>
+        </section>
+      </div>
+      <section class="work-note">
+        <h2>Egy értékesítő munkanapja</h2>
+        <div>
+          <p>A teendőlistáról az értékesítő megnyitja a partner adatlapját, átnézi az előző beszélgetést, majd a hívás után beállítja a következő lépést. A fenti minta ezt a folyamatot mutatja kitalált partnerekkel.</p>
+          <a class="more" href="/projects/szerkesztoseg-app">Következő munka &nbsp;/&nbsp; Szerkesztőség.app</a>
         </div>
       </section>
     </main>
-    <footer class="footer editorial-footer">
-      <div class="container footer-inner footer-grid">
-        <div class="footer-brand">
-          <p>© 2026 Pataki Attila Bence</p>
-          <p class="footer-note">
-            Személyes portfólió és szolgáltatói weboldal.
-          </p>
-        </div>
-        <nav class="footer-column" aria-label="OLDAL">
-          <h2 class="footer-heading">OLDAL</h2>
-          <div class="footer-links">
-            <a href="/">Kezdőlap</a><a href="/arazas">Árazás</a><a href="/projektek">Projektek</a
-            ><a href="/blog">Blog</a><a href="/kapcsolat">Kapcsolat</a>
-          </div>
-        </nav>
-        <nav class="footer-column" aria-label="KÖZÖSSÉG">
-          <h2 class="footer-heading">KÖZÖSSÉG</h2>
-          <div class="footer-links">
-            <a
-              href="https://www.facebook.com/benceattila.pataki"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Facebook</a
-            ><a
-              href="https://github.com/pataki2003"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub</a
-            ><a
-              href="https://www.instagram.com/pataky.jpg"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Instagram</a
-            >
-          </div>
-        </nav>
-        <nav class="footer-column" aria-label="JOGI">
-          <h2 class="footer-heading">JOGI</h2>
-          <div class="footer-links">
-            <a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a
-            ><a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a
-            ><a href="/cookie-tajekoztato">Cookie tájékoztató</a
-            ><a href="/impresszum">Impresszum</a>
-          </div>
-        </nav>
+    <footer class="end">
+      <div class="wrap end-grid">
+        <div class="end-brand"><a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a><p>Weboldalak és egyedi rendszerek</p></div>
+        <nav aria-label="Oldalak"><h2 class="eyebrow">Oldalak</h2><a href="/">Kezdőlap</a> <a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas">Árak</a> <a href="/#about">Rólam</a> <a href="/blog">Blog</a> <a href="/kapcsolat">Kapcsolat</a></nav>
+        <nav aria-label="Közösség"><h2 class="eyebrow">Közösség</h2><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a></nav>
+        <nav aria-label="Jogi"><h2 class="eyebrow">Jogi</h2><a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a> <a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a> <a href="/cookie-tajekoztato">Cookie tájékoztató</a> <a href="/impresszum">Impresszum</a></nav>
       </div>
+      <div class="wrap end-note"><span>© 2026 Pataki Attila Bence</span><a href="#top">Vissza az elejére ↑</a></div>
     </footer>
     <script type="module" src="/assets/scripts/main.js"></script>
   </body>

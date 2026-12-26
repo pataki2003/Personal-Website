@@ -1,27 +1,8 @@
 <!DOCTYPE html>
-<html lang="hu" data-theme="dark">
+<html lang="hu" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      (() => {
-        const root = document.documentElement;
-        try {
-          const savedTheme = localStorage.getItem("theme");
-          const theme =
-            savedTheme === "light" || savedTheme === "dark"
-              ? savedTheme
-              : window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
-          root.setAttribute("data-theme", theme);
-          root.style.colorScheme = theme;
-        } catch {
-          root.setAttribute("data-theme", "dark");
-          root.style.colorScheme = "dark";
-        }
-      })();
-    </script>
     <title>Weboldalkészítés és AI automatizáció tudástár | Pataki Attila Bence</title>
     <meta name="description" content="Gyakorlati cikkek weboldal készítésről, egyedi fejlesztésről, AI automatizációról és üzleti folyamatok digitalizálásáról." />
     <meta name="author" content="Pataki Attila Bence" />
@@ -30,7 +11,6 @@
     <link rel="alternate" hreflang="en" href="https://www.pataki-dev.hu/en/blog" />
     <link rel="alternate" hreflang="x-default" href="https://www.pataki-dev.hu/blog" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#08111f" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Pataki Dev" />
     <meta property="og:title" content="Weboldalkészítés és AI automatizáció tudástár | Pataki Attila Bence" />
@@ -48,14 +28,6 @@
     <meta name="twitter:description" content="Gyakorlati cikkek weboldal készítésről, egyedi fejlesztésről, AI automatizációról és üzleti folyamatok digitalizálásáról." />
     <meta name="twitter:image" content="https://www.pataki-dev.hu/Images/og-pataki-dev.jpg" />
     <meta name="twitter:image:alt" content="Pataki Dev blog" />
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/styles/base.css" />
-    <link rel="stylesheet" href="assets/styles/home.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,89 +42,99 @@
   }
 }
     </script>
-  <link rel="stylesheet" href="/assets/styles/editorial-site.css" /></head>
-  <body data-theme="light">
-    <div class="site-shell">
-      <header class="topbar site-header">
-  <div class="container topbar-inner">
-    <a href="/" class="portfolio-logo">Pataki Attila Bence</a>
-    <nav class="nav" id="siteNav" aria-label="Fő navigáció">
-      <div class="nav-links">
-              <a href="/#about" data-i18n="nav.about">Rólam</a>
-              <a href="/#services" data-i18n="nav.services">Szolgáltatások</a>
-              <a href="/arazas" data-i18n="nav.pricing">Árazás</a>
-              <a href="/projektek" data-i18n="nav.projects">Projektek</a>
-              <a href="/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/kapcsolat" data-i18n="nav.contact">Kapcsolat</a>
-      </div>
-    </nav>
-    <div class="header-actions">
-      <div class="language-switcher" role="group" aria-label="Nyelvválasztó">
-            <button type="button" class="lang-btn is-active" data-lang-btn="hu" data-lang-url="/blog" aria-pressed="true">HU</button>
-            <button type="button" class="lang-btn" data-lang-btn="en" data-lang-url="/en/blog" aria-pressed="false">EN</button>
-      </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Téma váltása">
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">☼</span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">◐</span>
-      </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Navigáció megnyitása" aria-expanded="false" aria-controls="mobileNavOverlay">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-      <div class="mobile-nav-overlay site-mobile-nav" id="mobileNavOverlay" aria-hidden="true" inert>
-  <div class="mobile-nav-shell">
-    <div class="mobile-nav-header">
-      <a href="/" class="portfolio-logo">Pataki Attila Bence</a>
-      <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Menü bezárása"><span></span><span></span></button>
-    </div>
-    <nav class="mobile-nav-links" aria-label="Mobil navigáció">
-              <a href="/#about" data-i18n="nav.about">Rólam</a>
-              <a href="/#services" data-i18n="nav.services">Szolgáltatások</a>
-              <a href="/arazas" data-i18n="nav.pricing">Árazás</a>
-              <a href="/projektek" data-i18n="nav.projects">Projektek</a>
-              <a href="/blog" data-i18n="nav.blog">Blog</a>
-              <a href="/kapcsolat" data-i18n="nav.contact">Kapcsolat</a>
-    </nav>
-    <div class="mobile-nav-footer">
-      <div class="language-switcher" role="group" aria-label="Nyelvválasztó">
-            <button type="button" class="lang-btn is-active" data-lang-btn="hu" data-lang-url="/blog" aria-pressed="true">HU</button>
-            <button type="button" class="lang-btn" data-lang-btn="en" data-lang-url="/en/blog" aria-pressed="false">EN</button>
-      </div>
-    </div>
-  </div>
-</div>
-      <main>
-        <section class="content-hero"><div class="container"><div class="content-hero-card"><p class="eyebrow">Blog</p><h1>Weboldalkészítés és AI automatizáció tudástár</h1><p class="section-text">Rövid, gyakorlatias cikkek vállalkozóknak weboldalakról, egyedi fejlesztésről, automatizációról és API-integrációkról.</p><div class="article-meta"><span class="meta-pill">Weboldal készítés</span><span class="meta-pill">AI automatizáció</span><span class="meta-pill">API-integráció</span></div></div></div></section>
-        <section class="section"><div class="container"><div class="article-grid">
-          <article class="article-card"><div><span class="project-badge">Weboldal készítés</span><h2>Mennyibe kerül egy weboldal készítése?</h2><p>Mitől függ a weboldal ára, miért nem csak oldalszám kérdése, és hogyan érdemes ajánlatot kérni?</p></div><a class="project-link" href="/blog/weboldal-keszites-arak">Cikk olvasása</a></article>
-          <article class="article-card"><div><span class="project-badge">Egyedi fejlesztés</span><h2>WordPress vagy egyedi weboldal?</h2><p>Mikor jó egy kész rendszer, mikor hasznosabb az egyedi frontend, és hogyan dönts üzleti szempontból?</p></div><a class="project-link" href="/blog/wordpress-vagy-egyedi-weboldal">Cikk olvasása</a></article>
-          <article class="article-card"><div><span class="project-badge">Automatizáció</span><h2>Milyen folyamatokat érdemes automatizálni?</h2><p>Gyakorlati szempontok leadkezeléshez, admin munkához és API-alapú folyamatokhoz.</p></div><a class="project-link" href="/blog/milyen-folyamatokat-erdemes-automatizalni">Cikk olvasása</a></article>
-        </div></div></section>
-        <section class="section cta-section"><div class="container"><div class="cta-box"><p class="section-label">Projektötlet</p><h2>Olvasás után beszéljünk a saját rendszeredről.</h2><p>Ha weboldalt, webalkalmazást vagy automatizációt tervezel, küldd el röviden az üzleti célt.</p><div class="cta-actions"><a href="/kapcsolat" class="btn btn-primary">Kapcsolatfelvétel</a><a href="/projektek" class="btn btn-secondary">Projektek</a></div></div></div></section>
-      </main>
-      <footer class="footer">
-        <div class="container footer-inner footer-grid">
-          <div class="footer-brand">
-            <p data-i18n="footer.rights">© 2026 Pataki Attila Bence</p>
-            <p class="footer-note">Személyes portfólió és szolgáltatói weboldal.</p>
-          </div>
-          <nav class="footer-column" aria-label="Oldaltérkép">
-            <h2 class="footer-heading">OLDAL</h2>
-            <div class="footer-links"><a href="/">Kezdőlap</a><a href="/arazas">Árazás</a><a href="/projektek">Projektek</a><a href="/blog">Blog</a><a href="/kapcsolat">Kapcsolat</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Közösségi linkek">
-            <h2 class="footer-heading">KÖZÖSSÉG</h2>
-            <div class="footer-links"><a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a></div>
-          </nav>
-          <nav class="footer-column" aria-label="Jogi oldalak">
-            <h2 class="footer-heading">JOGI</h2>
-            <div class="footer-links"><a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a><a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a><a href="/cookie-tajekoztato">Cookie tájékoztató</a><a href="/impresszum">Impresszum</a></div>
-          </nav>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+    <link rel="alternate icon" href="/favicon.ico?v=4">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+    <meta name="theme-color" content="#faf9f5">
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/styles/base.css">
+    <link rel="stylesheet" href="/assets/styles/pages.css">
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Ugrás a tartalomra</a>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <nav id="siteNav" aria-label="Fő navigáció"><a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas">Árak</a> <a href="/#about">Rólam</a> <a href="/blog" aria-current="page">Blog</a></nav>
+        <div class="tools">
+          <div class="languages" role="group" aria-label="Nyelvválasztó"><a hreflang="hu" lang="hu" data-lang-url="/blog" href="/blog" aria-current="true">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/blog" href="/en/blog">EN</a></div>
+          <button type="button" class="theme-switch" id="themeToggle" aria-label="Téma váltása"></button>
+          <a class="button" href="/kapcsolat">Kapcsolat</a>
+          <button type="button" class="menu-icon" id="navToggle" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mobileNavOverlay"><span></span><span></span></button>
         </div>
-      </footer>
-    </div>
-    <script type="module" src="assets/scripts/main.js"></script>
+      </div>
+    </header>
+    <dialog id="mobileNavOverlay" aria-label="Mobil navigáció">
+      <div class="wrap mobile-top"><a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a>
+        <button type="button" id="mobileNavClose" class="menu-icon" aria-label="Menü bezárása" autofocus><span></span><span></span></button>
+      </div>
+      <nav class="wrap mobile-links" aria-label="Mobil navigáció"><a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas">Árak</a> <a href="/#about">Rólam</a> <a href="/blog" aria-current="page">Blog</a> <a href="/kapcsolat">Kapcsolat</a></nav>
+      <div class="wrap mobile-end"><div class="languages" role="group" aria-label="Nyelvválasztó"><a hreflang="hu" lang="hu" data-lang-url="/blog" href="/blog" aria-current="true">HU</a><span aria-hidden="true">/</span><a hreflang="en" lang="en" data-lang-url="/en/blog" href="/en/blog">EN</a></div></div>
+    </dialog>
+    <main id="main" class="wrap guide guide-blog">
+        <section class="guide-top">
+          <div>
+            <p class="eyebrow">Blog</p>
+            <h1>Fejlesztés <em>cégvezetőknek.</em></h1>
+            <p class="guide-lead">Weboldalt tervezel vagy egy kézi folyamatot váltanál ki? Összegyűjtöttem, mit érdemes átgondolni, mielőtt ajánlatot kérsz.</p>
+          </div>
+          <a href="/projects/szerkesztoseg-app" class="guide-feature">
+            <div class="guide-shot"><img src="/Images/szerkesztoseg.webp" srcset="/Images/szerkesztoseg-sm.webp 768w, /Images/szerkesztoseg.webp 1536w" sizes="(max-width: 860px) 91vw, (max-width: 1440px) 43vw, 610px" width="1536" height="1024" fetchpriority="high" alt=""></div>
+            <div><strong class="more">Szerkesztőség.app</strong><span>Három magazin közös szerkesztőfelülete.</span></div>
+          </a>
+        </section>
+        <div class="guide-index">
+          <article>
+            <span class="eyebrow">Weboldalkészítés</span>
+            <div>
+              <h2><a href="/blog/weboldal-keszites-arak">Mennyibe kerül egy weboldal készítése?</a></h2>
+              <p>Három különböző feladat árait hasonlítom össze az egyoldalas bemutatkozástól egy magazin megújításáig.</p>
+            </div>
+            <span aria-hidden="true" class="guide-arrow">↗</span>
+          </article>
+          <article>
+            <span class="eyebrow">Egyedi fejlesztés</span>
+            <div>
+              <h2><a href="/blog/wordpress-vagy-egyedi-weboldal">WordPress vagy egyedi weboldal?</a></h2>
+              <p>Milyen gyakran frissül a tartalom, és ki fogja szerkeszteni? Ez a két kérdés sokat segít a választásban.</p>
+            </div>
+            <span aria-hidden="true" class="guide-arrow">↗</span>
+          </article>
+          <article>
+            <span class="eyebrow">Automatizáció</span>
+            <div>
+              <h2><a href="/blog/milyen-folyamatokat-erdemes-automatizalni">Milyen folyamatokat érdemes automatizálni?</a></h2>
+              <p>Négy hétköznapi példa az érdeklődők kezelésétől a heti jelentésekig.</p>
+            </div>
+            <span aria-hidden="true" class="guide-arrow">↗</span>
+          </article>
+        </div>
+        <section class="guide-invite">
+          <h2>Van egy <em>ötleted?</em></h2>
+          <div>
+            <p>Írd meg, min dolgozol és hol akadtál el. Az első egyeztetés díjmentes.</p>
+            <div class="guide-actions">
+              <a class="button" href="/kapcsolat">Beszéljünk a projektről</a>
+              <a class="more" href="/projektek">Munkáim</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    <footer class="end">
+      <div class="wrap end-grid">
+        <div class="end-brand"><a class="wordmark" href="/"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><path fill="currentColor" d="M1 39V1H22C44 1 44 29 22 29H14V19H21C29 19 29 11 21 11H12V32Z"/></svg><span>Pataki Dev</span></a><p>Weboldalak és egyedi rendszerek</p></div>
+        <nav aria-label="Oldalak"><h2 class="eyebrow">Oldalak</h2><a href="/">Kezdőlap</a> <a href="/projektek">Munkák</a> <a href="/#services">Szolgáltatások</a> <a href="/arazas">Árak</a> <a href="/#about">Rólam</a> <a href="/blog" aria-current="page">Blog</a> <a href="/kapcsolat">Kapcsolat</a></nav>
+        <nav aria-label="Közösség"><h2 class="eyebrow">Közösség</h2><a href="https://github.com/pataki2003" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.instagram.com/pataky.jpg" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.facebook.com/benceattila.pataki" target="_blank" rel="noopener noreferrer">Facebook</a></nav>
+        <nav aria-label="Jogi"><h2 class="eyebrow">Jogi</h2><a href="/adatkezelesi-tajekoztato">Adatkezelési tájékoztató</a> <a href="/szolgaltatasi-feltetelek">Szolgáltatási feltételek</a> <a href="/cookie-tajekoztato">Cookie tájékoztató</a> <a href="/impresszum">Impresszum</a></nav>
+      </div>
+      <div class="wrap end-note"><span>© 2026 Pataki Attila Bence</span><a href="#top">Vissza az elejére ↑</a></div>
+    </footer>
+    <script type="module" src="/assets/scripts/main.js"></script>
   </body>
 </html>
