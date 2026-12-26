@@ -158,8 +158,7 @@ a.work-frame, .work-shots a, .work-coach { cursor: zoom-in; }
 .work-frame--site { background: #eddfde; }
 .work-frame--crm { background: #dce0de; }
 .work-frame--desk { background: #e6e8df; }
-.work-frame--ed img { height: 100%; object-fit: cover; }
-.work-frame--ed { grid-template-rows: minmax(0, 1fr); }
+.work-frame--ed, .work-frame--desk { aspect-ratio: 3 / 2; }
 .work-browser {
   width: 77.9%;
   aspect-ratio: 1.64;

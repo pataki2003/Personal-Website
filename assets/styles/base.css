@@ -151,5 +151,5 @@ html:has(#mobileNavOverlay[open]) {overflow:hidden}
 }
 @media (prefers-reduced-motion: reduce) {
   :root {scroll-behavior:auto}
-  *,*::before,*::after {transition-duration:0s!important;animation-duration:0s!important;animation-delay:0s!important}
+  *,*::before,*::after {transition:none!important;animation:none!important}
 }

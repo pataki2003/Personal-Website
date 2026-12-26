@@ -6,6 +6,7 @@
 .intro {padding:2% 5% 0 0}
 .intro .eyebrow {display:flex;align-items:center;gap:15px;color:var(--muted);font-size:clamp(11px,.91vw,13px);letter-spacing:.055em}
 .intro svg {color:var(--accent);flex:none}
+.intro .eyebrow span {margin-inline:clamp(0px,1vw,14px)}
 .intro h1 {
   font-size:clamp(58px,6.8vw,98px);font-weight:700;letter-spacing:-.052em;
   line-height:1.02;margin:clamp(27px,2.95vw,43px) 0 clamp(32px,3.55vw,51px) -.04em;
@@ -51,11 +52,12 @@ main em {font-family:var(--serif);font-style:italic;letter-spacing:-.04em;font-w
 .choice-num {align-self:start;margin-top:3px;color:var(--muted);font:14px/1.5 var(--mono)}
 .choice::after {width:18px;height:18px;color:var(--muted)}
 .choice:is(:hover,.is-active)::after,.choice.is-active .choice-num {color:var(--accent)}
+.choice:focus-visible strong {color:var(--accent)}
 @media(hover:hover) {
   .feature.is-active:hover img {transform:scale(1.025)}
   .feature:hover .round-arrow,.offering:hover .round-arrow {background:var(--accent);color:var(--paper)}
   :is(.feature,.offering):hover .round-arrow::after,.choice:hover::after {transform:translate(2px,-2px)}
-  .choice:hover strong,.offering:hover h3 {color:var(--accent)}
+  .choices:not(:has(:focus-visible)) .choice:hover strong,.offering:hover h3 {color:var(--accent)}
 }
 .block,.process {padding-block:clamp(66px,8.5vw,128px)}
 main h2 {font-size:clamp(44px,4.5vw,66px);font-weight:700;letter-spacing:-.045em;line-height:1.09;text-wrap:balance}
@@ -82,12 +84,17 @@ main h3 {font-size:clamp(24px,2.25vw,34px);line-height:1.16;letter-spacing:-.032
 .home-contact {border-top:1px solid var(--line);padding-top:clamp(50px,6vw,92px)}
 .home-contact p {margin-top:18px}
 .home-contact .actions {margin:0}
+@media(min-width:1061px) and (max-height:865px) {
+  .opening {padding-block:clamp(20px,3.2vh,28px) clamp(26px,4vh,36px)}
+  .intro h1 {font-size:clamp(70px,min(6.8vw,11.4vh),98px);margin-block:24px 28px}
+  .intro .actions {margin-top:24px}
+  .feature-photo {aspect-ratio:3/2}
+  .choice {padding-block:18px}
+}
 @media(min-width:821px) and (max-width:1060px) {
   .intro .actions {gap:14px}
   .intro .button,.intro .more {font-size:15px;gap:9px}
   .intro .button {padding-inline:13px;min-height:50px}
-  .feature-photo {aspect-ratio:1.18}
-  .feature-photo img {object-fit:cover;object-position:68% 50%}
   .feature-description {align-items:flex-start}
   .round-arrow {width:40px;height:40px}
   .choice {gap:10px}
@@ -95,6 +102,7 @@ main h3 {font-size:clamp(24px,2.25vw,34px);line-height:1.16;letter-spacing:-.032
 @media(max-width:820px) {
   .opening {display:block;padding:36px 0 24px}
   .intro {padding:0}
+  .intro .eyebrow span {margin-inline:0}
   .intro h1 {font-size:clamp(45px,14.75vw,83px);margin:26px 0 29px -.035em}
   .intro .eyebrow {gap:10px;letter-spacing:.03em}
   .intro .eyebrow svg {width:16px;height:16px}
